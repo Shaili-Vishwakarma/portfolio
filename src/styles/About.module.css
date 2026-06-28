@@ -1,0 +1,252 @@
+/* ── Hero block ─────────────────────────────────────────────────── */
+.heroBlock {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  margin-bottom: 0;
+}
+
+/* Profile circle */
+.photoWrap {
+  flex-shrink: 0;
+}
+
+.photo {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  border: 2px solid var(--blue-grey-border);
+  overflow: hidden;
+  background: var(--blue-grey-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photoFallback {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  color: var(--muted);
+}
+
+.photoFallback svg {
+  width: 36px;
+  height: 36px;
+}
+
+.photoFallback span {
+  font-size: 10px;
+  font-weight: 600;
+}
+
+/* Text beside photo */
+.heroText {}
+
+.statusBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--blue-grey);
+  margin-bottom: 10px;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--blue-grey);
+  animation: blink 2s ease-in-out infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.3; }
+}
+
+.heroName {
+  font-size: clamp(28px, 4.5vw, 48px);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: var(--text);
+  margin-bottom: 10px;
+}
+
+.typingRow {
+  font-size: clamp(14px, 1.8vw, 17px);
+  font-weight: 600;
+  color: var(--muted);
+  min-height: 28px;
+  display: flex;
+  align-items: center;
+  margin-bottom: 22px;
+}
+
+.typingAccent {
+  color: var(--text-secondary);
+}
+
+.heroCtas {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.btnPrimary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 20px;
+  background: var(--text);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--text);
+  transition: background var(--transition), color var(--transition), transform var(--transition);
+}
+
+.btnPrimary:hover {
+  background: var(--text-secondary);
+  border-color: var(--text-secondary);
+  transform: translateY(-1px);
+}
+
+.btnSecondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 20px;
+  background: transparent;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 700;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border-dark);
+  transition: background var(--transition), border-color var(--transition), transform var(--transition);
+}
+
+.btnSecondary:hover {
+  background: var(--bg2);
+  border-color: var(--text);
+  transform: translateY(-1px);
+}
+
+/* ── Divider ── */
+.divider {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 44px 0 36px;
+}
+
+/* ── Bio section ── */
+.bio {
+  font-size: 15px;
+  color: var(--text-secondary);
+  line-height: 1.8;
+  margin-bottom: 24px;
+  max-width: 680px;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tag {
+  padding: 5px 13px;
+  background: var(--bg2);
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+}
+
+/* ── Responsive ── */
+@media (max-width: 560px) {
+  .heroBlock {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .photo {
+    width: 88px;
+    height: 88px;
+  }
+
+  .heroCtas { flex-wrap: wrap; }
+}
+
+/* ── Skills section (embedded in About) ── */
+.skillsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+  margin-top: 4px;
+}
+
+.skillGroup {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px 24px;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.skillGroup:hover {
+  border-color: var(--border-dark);
+  box-shadow: var(--shadow);
+}
+
+.skillGroupLabel {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--blue-grey);
+  margin-bottom: 14px;
+}
+
+.skillPills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.skillPill {
+  padding: 5px 12px;
+  background: var(--bg2);
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  font-weight: 600;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  transition: background var(--transition), border-color var(--transition),
+    color var(--transition), transform var(--transition);
+}
+
+.skillPill:hover {
+  background: var(--bg3);
+  border-color: var(--border-dark);
+  color: var(--text);
+  transform: translateY(-2px);
+}
+
+@media (max-width: 600px) {
+  .skillsGrid { grid-template-columns: 1fr; }
+}
