@@ -1,19 +1,11 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { TypeAnimation } from 'react-type-animation';
+import { FaGithub, FaLinkedin, FaTwitter, FaInstagram, FaEnvelope } from 'react-icons/fa';
 import PageWrapper from '../components/PageWrapper';
 import { personal, skills } from '../data/data';
 import { highlight } from '../utils/highlight';
 import styles from '../styles/About.module.css';
 import kwStyles from '../styles/Highlight.module.css';
-
-const ROLES = [
-  'IT Engineering Student',  2000,
-  'Full Stack Developer',    2000,
-  'AI/ML Enthusiast',        2000,
-  'Freelance Developer',     2000,
-  'Impact-Driven Builder',   2000,
-];
 
 const fadeUp = {
   hidden: { opacity: 0, y: 20 },
@@ -43,7 +35,7 @@ export default function About() {
                   <div className={styles.photoFallback}>
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4">
                       <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2" />
-                      <circle cx="12" cy="7" r="4" />
+                      <circle cx="12" cy="7" r="8" />
                     </svg>
                     <span>Photo</span>
                   </div>
@@ -54,36 +46,23 @@ export default function About() {
 
           {/* Text */}
           <div className={styles.heroText}>
-            <span className={styles.statusBadge}>
-              <span className={styles.dot} /> Open to opportunities
-            </span>
             <h1 className={styles.heroName}>{personal.name}</h1>
             <div className={styles.typingRow}>
-              <TypeAnimation
-                sequence={ROLES}
-                wrapper="span"
-                speed={52}
-                repeat={Infinity}
-                className={styles.typingAccent}
-              />
+              <span className={styles.typingAccent}>Full Stack Developer · AI/ML · Freelancer</span>
             </div>
             <div className={styles.heroCtas}>
-              <a
-                href={personal.resume}
-                target="_blank"
-                rel="noreferrer"
-                className={styles.btnPrimary}
-              >
-                Download Resume
-              </a>
+              <a href={personal.github}    target="_blank" rel="noreferrer" className={styles.socialLink} aria-label="GitHub"><FaGithub /></a>
+              <a href={personal.linkedin}  target="_blank" rel="noreferrer" className={styles.socialLink} aria-label="LinkedIn"><FaLinkedin /></a>
+              <a href={personal.twitter}   target="_blank" rel="noreferrer" className={styles.socialLink} aria-label="Twitter"><FaTwitter /></a>
+              <a href={personal.instagram} target="_blank" rel="noreferrer" className={styles.socialLink} aria-label="Instagram"><FaInstagram /></a>
+              <a href={`mailto:${personal.email}`} className={styles.socialLink} aria-label="Email"><FaEnvelope /></a>
             </div>
           </div>
         </motion.div>
 
-        {/* ── Divider ── */}
-        <motion.hr className={styles.divider} variants={fadeUp} />
-
         {/* ── Bio & tags ── */}
+        <br />
+        <br />
         <motion.span className="eyebrow" variants={fadeUp}>About Me</motion.span>
         <motion.h2 className="page-title" variants={fadeUp}>Who I am</motion.h2>
 
@@ -91,16 +70,8 @@ export default function About() {
           {highlight(personal.bio, kwStyles.kw)}
         </motion.p>
 
-        <motion.div className={styles.tags} variants={fadeUp}>
-          {personal.tags.map(tag => (
-            <span key={tag} className={styles.tag}>{tag}</span>
-          ))}
-        </motion.div>
-
-        {/* ── Divider ── */}
-        <motion.hr className={styles.divider} variants={fadeUp} />
-
         {/* ── Skills ── */}
+        <br />
         <motion.span className="eyebrow" variants={fadeUp}>Skills</motion.span>
         <motion.h2 className="page-title" variants={fadeUp}>What I <span>work with</span></motion.h2>
 
