@@ -2,7 +2,6 @@ import { useState, useEffect } from 'react';
 import { NavLink } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { BsSunFill, BsMoonFill } from 'react-icons/bs';
-import { FaGithub, FaLinkedin, FaTwitter, FaInstagram } from 'react-icons/fa';
 import { useTheme } from '../context/ThemeContext';
 import { personal } from '../data/data';
 import styles from '../styles/Navbar.module.css';
@@ -11,13 +10,6 @@ const NAV = [
   { label: 'About',        to: '/about' },
   { label: 'Projects',     to: '/projects' },
   { label: 'Achievements', to: '/achievements' },
-];
-
-const SOCIALS = [
-  { icon: FaGithub,   href: personal.github,    label: 'GitHub'    },
-  { icon: FaLinkedin, href: personal.linkedin,   label: 'LinkedIn'  },
-  { icon: FaTwitter,  href: personal.twitter,    label: 'Twitter'   },
-  { icon: FaInstagram,href: personal.instagram,  label: 'Instagram' },
 ];
 
 export default function Navbar() {
@@ -50,24 +42,8 @@ export default function Navbar() {
           ))}
         </nav>
 
-        {/* Right: socials + theme toggle + hamburger */}
+        {/* Right: theme toggle + hamburger */}
         <div className={styles.controls}>
-          <div className={styles.socials}>
-            {SOCIALS.map(({ icon: Icon, href, label }) => (
-              <a
-                key={label}
-                href={href}
-                target="_blank"
-                rel="noreferrer"
-                className={styles.socialIcon}
-                aria-label={label}
-                title={label}
-              >
-                <Icon />
-              </a>
-            ))}
-          </div>
-
           <button
             className={styles.themeBtn}
             onClick={toggle}
@@ -122,29 +98,6 @@ export default function Navbar() {
                 </NavLink>
               </motion.div>
             ))}
-
-            {/* Social icons row in mobile menu */}
-            <motion.div
-              className={styles.mobileSocials}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: NAV.length * 0.03 + 0.05 }}
-            >
-              {SOCIALS.map(({ icon: Icon, href, label }) => (
-                <a
-                  key={label}
-                  href={href}
-                  target="_blank"
-                  rel="noreferrer"
-                  className={styles.socialIcon}
-                  aria-label={label}
-                  title={label}
-                  onClick={() => setOpen(false)}
-                >
-                  <Icon />
-                </a>
-              ))}
-            </motion.div>
           </motion.nav>
         )}
       </AnimatePresence>
