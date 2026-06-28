@@ -1,5 +1,5 @@
 import profilePhoto from '../assets/profile.jpg';
-import resumePDF from '../assets/Shaili_Vishwakarma_Resume.pdf';
+
 
 export const personal = {
   name: "Shaili Vishwakarma",
@@ -9,7 +9,7 @@ export const personal = {
   linkedin: "https://www.linkedin.com/in/shaili-vishwakarma-772b53323",
   twitter: "https://x.com/shailivish7071",
   instagram: "https://www.instagram.com/shaili1203/",
-  resume: resumePDF,
+  resume: '/Shaili_Vishwakarma_Resume.pdf',
   photo: profilePhoto,
   bio: [
     "I'm Shaili Vishwakarma, a 3rd-year IT Engineering student at TCET Mumbai — and honestly, I just really love building things that matter.",
