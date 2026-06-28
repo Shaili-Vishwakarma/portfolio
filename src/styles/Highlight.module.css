@@ -1,0 +1,11 @@
+/* Shared keyword highlight style — import wherever needed */
+.kw {
+  font-weight: 700;
+  color: var(--text);
+  font-style: normal;
+}
+
+/* In dark mode the text is already near-white, so just boost weight */
+[data-theme="dark"] .kw {
+  color: var(--blue-grey);
+}
