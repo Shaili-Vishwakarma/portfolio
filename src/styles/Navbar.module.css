@@ -9,7 +9,11 @@
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--border);
-  transition: box-shadow var(--transition);
+  transition: box-shadow var(--transition), background var(--transition);
+}
+
+[data-theme="dark"] .navbar {
+  background: rgba(0, 0, 0, 0.97);
 }
 
 .navbar.scrolled {
@@ -17,9 +21,9 @@
 }
 
 .inner {
-  max-width: 1100px;
+  max-width: var(--max-w);
   margin: 0 auto;
-  padding: 0 28px;
+  padding: 0 32px;
   height: 100%;
   display: flex;
   align-items: center;
@@ -173,6 +177,11 @@
   .navLinks  { display: none; }
   .hamburger { display: flex; }
   .socials   { display: none; }
+}
+
+@media (max-width: 480px) {
+  .inner { padding: 0 20px; }
+  .brand { font-size: 13.5px; }
 }
 
 .mobileSocials {
