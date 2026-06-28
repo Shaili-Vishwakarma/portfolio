@@ -1,0 +1,285 @@
+/* ── Tab bar ─────────────────────────────────────────────────────── */
+.tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 36px;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 5px;
+  width: fit-content;
+}
+
+.tab {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 18px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: background var(--transition), color var(--transition), box-shadow var(--transition);
+  white-space: nowrap;
+}
+
+.tab:hover {
+  color: var(--text);
+  background: var(--bg3);
+}
+
+.tab.active {
+  background: var(--card-bg);
+  color: var(--blue-grey);
+  box-shadow: var(--shadow);
+  font-weight: 700;
+}
+
+.tabIcon {
+  font-size: 13px;
+  opacity: 0.8;
+}
+
+/* ── Tab panel ── */
+.panel {}
+
+/* ── Sub-section label (inside Highlights tab) ── */
+.subSectionLabel {
+  display: flex;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--blue-grey);
+  margin-bottom: 14px;
+}
+
+/* ── Hackathons ── */
+.hackList {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.hackCard {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--blue-grey);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+  transition: box-shadow var(--transition), transform var(--transition);
+}
+
+.hackCard:hover {
+  box-shadow: var(--shadow);
+  transform: translateX(3px);
+}
+
+.hackName {
+  font-size: 15.5px;
+  font-weight: 800;
+  color: var(--text);
+  margin-bottom: 5px;
+  letter-spacing: -0.01em;
+}
+
+.hackMeta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  color: var(--muted);
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+.sep {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--border-dark);
+}
+
+.hackDesc {
+  font-size: 13.5px;
+  color: var(--text-secondary);
+  line-height: 1.65;
+}
+
+/* ── Certifications ── */
+.certGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.certCard {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.certCard:hover {
+  border-color: var(--blue-grey-border);
+  box-shadow: var(--shadow);
+}
+
+.certIcon {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: var(--blue-grey-light);
+  border: 1px solid var(--blue-grey-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--blue-grey);
+  font-size: 15px;
+}
+
+.certName {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.35;
+  margin-bottom: 4px;
+}
+
+.certMeta {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+.certLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--blue-grey);
+  transition: color var(--transition), gap var(--transition);
+}
+
+.certLink:hover {
+  color: var(--text);
+  gap: 7px;
+}
+
+.certLinkDisabled {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+/* ── Experience ── */
+.expCard {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--blue-grey);
+  border-radius: var(--radius);
+  padding: 26px 30px;
+  transition: box-shadow var(--transition);
+  margin-bottom: 16px;
+}
+
+.expCard:last-child {
+  margin-bottom: 0;
+}
+
+.expCard:hover {
+  box-shadow: var(--shadow-hover);
+}
+
+.expTop {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.expRole {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--text);
+  letter-spacing: -0.02em;
+  margin-bottom: 4px;
+}
+
+.expClient {
+  font-size: 13.5px;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.expDomain {
+  font-size: 12.5px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.expBadge {
+  padding: 4px 12px;
+  background: var(--blue-grey-light);
+  color: var(--blue-grey);
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--blue-grey-border);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.expPoints {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.expPoint {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.65;
+}
+
+.bullet {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--blue-grey);
+  flex-shrink: 0;
+  margin-top: 9px;
+}
+
+@media (max-width: 640px) {
+  .tabs {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab       { padding: 7px 12px; font-size: 12px; gap: 5px; }
+  .tabIcon   { display: none; }
+  .certGrid  { grid-template-columns: 1fr; }
+  .expTop    { flex-direction: column; gap: 8px; }
+  .expCard   { padding: 18px 16px; }
+  .expRole   { font-size: 16px; }
+  .expPoint  { font-size: 13px; }
+  .hackCard  { padding: 16px 18px; }
+  .hackName  { font-size: 14.5px; }
+}
