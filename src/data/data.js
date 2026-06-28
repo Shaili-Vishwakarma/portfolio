@@ -10,16 +10,21 @@ export const personal = {
   instagram: "https://www.instagram.com/shaili1203/",
   resume: "/assets/resume.pdf",
   photo: profilePhoto,
-  bio: "I'm a 3rd-year IT Engineering student at TCET Mumbai with a hunger for building things that actually matter. While most of my peers are still doing tutorials, I've shipped a production client website, built a clinical AI platform that detects neurological disorders from EEG signals at 99.85% accuracy, designed a multi-agent emergency response system with a live 3D digital twin, and I'm currently researching data infrastructure to prevent silent failures in enterprise AI pipelines. I don't wait for the right opportunity — I build toward it.",
+  bio: [
+    "I'm Shaili Vishwakarma, a 3rd-year IT Engineering student at TCET Mumbai — and honestly, I just really love building things that matter.",
+    "I've shipped a production website for a real client, built a clinical AI that detects neurological disorders from brainwave signals at 99.85% accuracy, put together a multi-agent emergency response system with a live 3D digital twin, and I'm currently deep in research on data infrastructure that stops silent failures before they break AI pipelines.",
+    "I'm always looking to connect with people who are building something meaningful. Whether it's a collaboration, an internship, or just a good conversation about a hard problem — I'd love to be part of it."
+  ],
   tags: ["Open to Opportunities", "Hackathon Builder", "AI/ML Explorer", "Full Stack Developer"]
 }
 
 export const skills = {
-  Languages: ["C++", "Java", "JavaScript", "Python", "HTML5", "CSS3"],
-  Frontend: ["React", "EJS", "Bootstrap", "Framer Motion", "Three.js", "Leaflet.js", "Plotly.js"],
-  Backend: ["Node.js", "Express.js", "Flask", "FastAPI", "LangChain", "LangGraph"],
-  Database: ["MongoDB", "InfluxDB", "Mongoose"],
-  Tools: ["Git", "GitHub", "Docker", "Vite", "Vercel", "Cloudinary", "Razorpay", "Twilio", "OpenAI API", "TensorFlow", "Keras", "Scikit-learn", "SHAP", "Socket.io"]
+  Languages: ["Python", "JavaScript", "C++", "Java"],
+  Frontend: ["React", "Three.js", "Framer Motion", "HTML5", "CSS3"],
+  Backend: ["Node.js", "Express.js", "FastAPI", "Flask", "LangChain", "LangGraph"],
+  Database: ["MongoDB", "PostgreSQL", "MySQL", "InfluxDB", "Neo4j"],
+  "AI / ML": ["TensorFlow", "Keras", "Scikit-learn", "SHAP", "OpenAI API"],
+  Tools: ["Git", "Docker", "Vercel", "Vite", "Socket.io", "Cloudinary"],
 }
 
 export const projects = [
@@ -30,9 +35,9 @@ export const projects = [
     stack: ["Data Infrastructure", "Metadata Graph", "Data Contracts", "AI Pipelines"],
     github: null,
     live: null,
-    type: "Data Infrastructure Platform",
+    type: "Data Infrastructure Platform · Collaborative Research",
     status: "Research & Ideation",
-    subheadline: "Every engineering team has the same problem — a column changes quietly in a database, and weeks later a dashboard shows wrong numbers, an AI model hallucinates, and nobody knows when it broke or why. Dataknot is being researched as an active metadata graph that learns how data actually flows across your entire stack, auto-generates contracts from real query behavior, and surfaces fixes and pull requests when definitions drift — so teams ship fast without silently corrupting downstream systems.",
+    subheadline: "Every engineering team has the same problem — a column changes quietly in a database, and weeks later a dashboard shows wrong numbers, an AI model hallucinates, and nobody knows when it broke or why. Dataknot is being co-researched as an active metadata graph that learns how data actually flows across your entire stack, auto-generates contracts from real query behavior, and surfaces fixes and pull requests when definitions drift — so teams ship fast without silently corrupting downstream systems.",
     features: [
       "Active metadata graph that continuously maps real data lineage across databases, pipelines, dashboards, and AI models.",
       "Auto-generates data contracts from observed query behavior — no manual schema documentation required.",
@@ -196,7 +201,7 @@ export const experience = [
     points: [
       "Researching and building NeuroGuard AI — a 1D-CNN based EEG analysis system achieving 99.85% accuracy on neurological disorder detection with sub-100ms CPU inference",
       "Integrating Grad-CAM and SHAP explainability layers to make deep learning predictions interpretable for clinical use",
-      "Independently studying Dataknot — a metadata graph platform concept for detecting silent data drift and auto-generating data contracts across enterprise AI pipelines",
+      "Co-researching Dataknot — a metadata graph platform concept for detecting silent data drift and auto-generating data contracts across enterprise AI pipelines",
       "Validating core architecture, enforcement mechanisms, and real-world problem fit through research and peer literature review"
     ]
   }
@@ -207,7 +212,7 @@ export const education = [
     degree: "B.Tech in Information Technology",
     institution: "Thakur College of Engineering & Technology (TCET), Mumbai",
     duration: "2023 – 2027",
-    grade: "CGPA: 8.5+",
+    grade: "CGPA: 9.06",
     highlights: [
       "Coursework in Data Structures, Algorithms, DBMS, OS, Computer Networks, AI/ML",
       "Active member of technical clubs and college hackathon teams",

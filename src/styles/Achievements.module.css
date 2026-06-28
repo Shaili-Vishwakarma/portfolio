@@ -70,7 +70,7 @@
   border: 1px solid var(--border);
   border-left: 3px solid var(--blue-grey);
   border-radius: var(--radius);
-  padding: 20px 24px;
+  padding: 16px 20px;
   transition: box-shadow var(--transition), transform var(--transition);
 }
 
@@ -188,9 +188,9 @@
   border: 1px solid var(--border);
   border-left: 3px solid var(--blue-grey);
   border-radius: var(--radius);
-  padding: 26px 30px;
+  padding: 20px 24px;
   transition: box-shadow var(--transition);
-  margin-bottom: 16px;
+  margin-bottom: 14px;
 }
 
 .expCard:last-child {
@@ -206,7 +206,7 @@
   align-items: flex-start;
   justify-content: space-between;
   gap: 16px;
-  margin-bottom: 20px;
+  margin-bottom: 14px;
 }
 
 .expRole {
@@ -271,6 +271,7 @@
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
+    justify-content: center;
   }
   .tabs::-webkit-scrollbar { display: none; }
   .tab       { padding: 7px 12px; font-size: 12px; gap: 5px; }

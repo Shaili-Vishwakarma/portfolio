@@ -58,7 +58,7 @@ function ProjectModal({ project, onClose }) {
           </div>
 
           {/* Subheadline */}
-          <p className={styles.modalSubheadline}>{project.subheadline}</p>
+          <p className={styles.modalSubheadline}>{highlight(project.subheadline, kwStyles.kw)}</p>
 
           {/* Status + links */}
           <div className={styles.modalMeta}>
@@ -84,7 +84,7 @@ function ProjectModal({ project, onClose }) {
               {project.features.map((f, i) => (
                 <li key={i} className={styles.featureItem}>
                   <FaCheckCircle className={styles.featureIcon} />
-                  <span>{f}</span>
+                  <span>{highlight(f, kwStyles.kw)}</span>
                 </li>
               ))}
             </ul>

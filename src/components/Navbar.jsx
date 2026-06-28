@@ -10,6 +10,7 @@ const NAV = [
   { label: 'About',        to: '/about' },
   { label: 'Projects',     to: '/projects' },
   { label: 'Achievements', to: '/achievements' },
+  { label: 'Connect',      to: '/connect' },
 ];
 
 export default function Navbar() {
@@ -23,7 +24,7 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', fn);
   }, []);
 
-  const linkClass    = ({ isActive }) => `${styles.navLink}    ${isActive ? styles.active : ''}`;
+  const linkClass    = ({ isActive }) => `${styles.navLink} ${isActive ? styles.active : ''}`;
   const mobLinkClass = ({ isActive }) => `${styles.mobileLink} ${isActive ? styles.active : ''}`;
 
   return (

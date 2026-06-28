@@ -85,12 +85,15 @@ input, textarea { font-family: var(--font); }
 .page-content {
   padding-top: var(--nav-h);
   min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
 
 .page {
   max-width: var(--max-w);
   margin: 0 auto;
   padding: 56px 32px 96px;
+  flex: 1;
 }
 
 /* ── Shared typography ──────────────────────────────────────────── */

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { FaGithub, FaLinkedin, FaTwitter, FaInstagram, FaEnvelope } from 'react-icons/fa';
+import { FaGithub, FaLinkedin, FaTwitter, FaInstagram, FaEnvelope, FaFileAlt } from 'react-icons/fa';
 import PageWrapper from '../components/PageWrapper';
 import { personal, skills } from '../data/data';
 import { highlight } from '../utils/highlight';
@@ -56,6 +56,7 @@ export default function About() {
               <a href={personal.twitter}   target="_blank" rel="noreferrer" className={styles.socialLink} aria-label="Twitter"><FaTwitter /></a>
               <a href={personal.instagram} target="_blank" rel="noreferrer" className={styles.socialLink} aria-label="Instagram"><FaInstagram /></a>
               <a href={`mailto:${personal.email}`} className={styles.socialLink} aria-label="Email"><FaEnvelope /></a>
+              <a href={personal.resume} target="_blank" rel="noreferrer" className={styles.socialLink} aria-label="Resume"><FaFileAlt /></a>
             </div>
           </div>
         </motion.div>
@@ -66,9 +67,11 @@ export default function About() {
         <motion.span className="eyebrow" variants={fadeUp}>About Me</motion.span>
         <motion.h2 className="page-title" variants={fadeUp}>Who I am</motion.h2>
 
-        <motion.p className={styles.bio} variants={fadeUp}>
-          {highlight(personal.bio, kwStyles.kw)}
-        </motion.p>
+        <motion.div className={styles.bioBlock} variants={fadeUp}>
+          {personal.bio.map((para, i) => (
+            <p key={i} className={styles.bio}>{highlight(para, kwStyles.kw)}</p>
+          ))}
+        </motion.div>
 
         {/* ── Skills ── */}
         <br />

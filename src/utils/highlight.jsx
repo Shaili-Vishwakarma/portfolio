@@ -16,9 +16,16 @@ export function highlight(text, kwClass) {
     'deep learning', 'explainability', 'clinical decision support',
     'neurological disorders', '10-channel brain signals',
     // Bio keywords
-    'AI systems', 'neurological disease detection',
-    'multi-agent emergency response', 'production-deployed client websites',
     'TCET Mumbai', '3rd-year IT Engineering',
+    'clinical AI', '99\\.85% accuracy', 'brainwave signals',
+    'multi-agent emergency response system', '3D digital twin',
+    'AI agents', 'data infrastructure', 'silent data failures',
+    'dashboards and AI pipelines', 'manufacturing client',
+    'collaboration', 'internship',
+    // Dataknot keywords
+    'metadata graph', 'data contracts', 'data drift',
+    'enterprise AI pipelines', 'silent failures',
+    'auto-generating', 'enforcement mechanisms',
   ];
 
   const pattern = new RegExp(`(${KEYWORDS.join('|')})`, 'gi');

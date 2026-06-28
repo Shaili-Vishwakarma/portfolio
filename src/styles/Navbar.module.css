@@ -176,7 +176,6 @@
 @media (max-width: 820px) {
   .navLinks  { display: none; }
   .hamburger { display: flex; }
-  .socials   { display: none; }
 }
 
 @media (max-width: 480px) {
@@ -190,4 +189,128 @@
   padding: 8px 12px 4px;
   border-top: 1px solid var(--border);
   margin-top: 4px;
+}
+
+/* ── Connect dropdown (desktop) ── */
+.connectWrap {
+  position: relative;
+}
+
+.connectTrigger {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  font-family: var(--font);
+}
+
+.chevron {
+  transition: transform var(--transition);
+  opacity: 0.6;
+}
+
+.chevronUp {
+  transform: rotate(180deg);
+}
+
+.connectDropdown {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-hover);
+  padding: 16px;
+  min-width: 180px;
+  z-index: 200;
+}
+
+.dropdownHeading {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.dropdownLinks {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.dropdownLink {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 8px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  transition: background var(--transition), color var(--transition);
+}
+
+.dropdownLink:hover {
+  background: var(--bg2);
+  color: var(--text);
+}
+
+.dropdownIcon {
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+  color: var(--blue-grey);
+}
+
+/* ── Connect section (mobile) ── */
+.mobileConnectSection {
+  border-top: 1px solid var(--border);
+  margin-top: 6px;
+  padding-top: 12px;
+}
+
+.mobileConnectHeading {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 0 12px;
+  margin-bottom: 8px;
+}
+
+.mobileConnectGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2px;
+}
+
+.mobileConnectLink {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  transition: background var(--transition), color var(--transition);
+}
+
+.mobileConnectLink:hover {
+  background: var(--bg2);
+  color: var(--text);
+}
+
+.mobileConnectLink svg {
+  font-size: 14px;
+  color: var(--blue-grey);
+  flex-shrink: 0;
 }
