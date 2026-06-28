@@ -1,0 +1,321 @@
+/* ── Card Grid ── */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  cursor: pointer;
+  transition: border-color var(--transition), box-shadow var(--transition), transform var(--transition);
+}
+
+.card:hover {
+  border-color: var(--blue-grey-border);
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-3px);
+}
+
+.cardHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.cardName {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--text);
+  letter-spacing: -0.015em;
+}
+
+.iconGroup {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.iconBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 13px;
+  transition: border-color var(--transition), color var(--transition), background var(--transition);
+}
+
+.iconBtn:hover {
+  border-color: var(--border-dark);
+  color: var(--text);
+  background: var(--bg2);
+}
+
+.headline {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+.desc {
+  font-size: 13.5px;
+  color: var(--muted);
+  line-height: 1.65;
+  flex: 1;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 2px;
+}
+
+.tag {
+  padding: 3px 9px;
+  background: var(--bg2);
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 700;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+}
+
+.viewDetail {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--blue-grey);
+  margin-top: 2px;
+  transition: color var(--transition);
+}
+
+.card:hover .viewDetail {
+  color: var(--text);
+}
+
+/* ── Modal Backdrop ── */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+}
+
+/* ── Modal Box ── */
+.modal {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  width: 100%;
+  max-width: 680px;
+  max-height: 88vh;
+  overflow-y: auto;
+  padding: 36px 40px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.18);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* scrollbar */
+.modal::-webkit-scrollbar { width: 5px; }
+.modal::-webkit-scrollbar-track { background: transparent; }
+.modal::-webkit-scrollbar-thumb { background: var(--border-dark); border-radius: 4px; }
+
+.modalHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.modalType {
+  display: inline-block;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--blue-grey);
+  margin-bottom: 6px;
+}
+
+.modalName {
+  font-size: clamp(20px, 3vw, 26px);
+  font-weight: 800;
+  color: var(--text);
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+}
+
+.closeBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 13px;
+  flex-shrink: 0;
+  transition: background var(--transition), color var(--transition);
+}
+
+.closeBtn:hover {
+  background: var(--bg2);
+  color: var(--text);
+}
+
+.modalSubheadline {
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.75;
+  border-left: 3px solid var(--blue-grey-border);
+  padding-left: 14px;
+}
+
+.modalMeta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.statusBadge {
+  padding: 4px 12px;
+  background: var(--blue-grey-light);
+  color: var(--blue-grey);
+  font-size: 11.5px;
+  font-weight: 700;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--blue-grey-border);
+}
+
+.modalLinks {
+  display: flex;
+  gap: 8px;
+}
+
+.modalLinkBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border-dark);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text);
+  transition: background var(--transition), border-color var(--transition);
+}
+
+.modalLinkBtn:hover {
+  background: var(--bg2);
+  border-color: var(--text);
+}
+
+/* ── Modal Sections ── */
+.modalSection {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.modalSectionLabel {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ── Feature list ── */
+.featureList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.featureItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13.5px;
+  color: var(--text-secondary);
+  line-height: 1.65;
+}
+
+.featureIcon {
+  color: var(--blue-grey);
+  font-size: 13px;
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+/* ── Modal stack tags ── */
+.modalStack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.modalTag {
+  padding: 4px 11px;
+  background: var(--bg2);
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+}
+
+/* ── Responsive ── */
+@media (max-width: 580px) {
+  .grid  { grid-template-columns: 1fr; }
+
+  .modal {
+    padding: 22px 18px;
+    border-radius: 12px;
+    max-height: 92vh;
+  }
+
+  .modalName { font-size: 20px; }
+
+  .modalMeta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .modalLinks { flex-wrap: wrap; }
+
+  .modalLinkBtn {
+    padding: 7px 12px;
+    font-size: 12px;
+  }
+
+  .featureItem { font-size: 13px; }
+}
