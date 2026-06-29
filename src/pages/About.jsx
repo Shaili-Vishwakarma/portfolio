@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { FaGithub, FaLinkedin, FaTwitter, FaInstagram, FaEnvelope, FaFileAlt } from 'react-icons/fa';
+import { NavLink } from 'react-router-dom';
+import { FaGithub, FaLinkedin, FaTwitter, FaInstagram, FaEnvelope, FaFileAlt, FaArrowRight, FaTrophy } from 'react-icons/fa';
 import PageWrapper from '../components/PageWrapper';
 import { personal, skills } from '../data/data';
 import { highlight } from '../utils/highlight';
@@ -73,8 +74,17 @@ export default function About() {
           ))}
         </motion.div>
 
+        {/* ── CTA Buttons ── */}
+        <motion.div className={styles.ctaRow} variants={fadeUp}>
+          <NavLink to="/projects" className={styles.btnPrimary}>
+            View My Projects <FaArrowRight size={12} />
+          </NavLink>
+          <NavLink to="/achievements" className={styles.btnSecondary}>
+            <FaTrophy size={12} /> Experience &amp; Achievements
+          </NavLink>
+        </motion.div>
+
         {/* ── Skills ── */}
-        <br />
         <motion.span className="eyebrow" variants={fadeUp}>Skills</motion.span>
         <motion.h2 className="page-title" variants={fadeUp}>What I <span>work with</span></motion.h2>
 

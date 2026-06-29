@@ -232,6 +232,16 @@
   }
 }
 
+/* ── CTA button row ── */
+.ctaRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+  margin-bottom: 40px;
+}
+
 /* ── Skills section (embedded in About) ── */
 .skillsGrid {
   display: grid;
