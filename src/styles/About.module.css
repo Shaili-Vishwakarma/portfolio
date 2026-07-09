@@ -463,64 +463,44 @@
 }
 
 @media (max-width: 560px) {
-  /* hero outer — remove side padding on mobile */
+  /* hero outer */
   .heroOuter { padding: 20px 0 40px; }
 
-  /* annotations already hidden at 1200px, but just in case */
+  /* hide annotations */
   .ann { display: none; }
 
-  /* center everything */
+  /* force center everything in hero */
   .heroBlock {
     align-items: center;
     text-align: center;
     width: 100%;
   }
 
-  .greetWrap  { justify-content: center; }
-  .nameWrap   { text-align: center; }
-  .heroCtas   { justify-content: center; flex-direction: column; align-items: center; width: 100%; }
-  .socialRow  { justify-content: center; flex-wrap: wrap; }
+  .greetWrap      { justify-content: center; width: 100%; }
+  .nameWrap       { text-align: center; width: 100%; }
+  .heroCtas       { justify-content: center; flex-direction: column; align-items: center; width: 100%; }
+  .socialRow      { justify-content: center; flex-wrap: wrap; width: 100%; }
+  .heroRole       { text-align: center; }
 
   .btnPrimary,
-  .btnOutline { width: 100%; justify-content: center; }
+  .btnOutline     { width: 100%; justify-content: center; max-width: 280px; }
 
-  /* scale down name */
-  .heroName { font-size: clamp(28px, 8vw, 38px); }
+  /* scale name */
+  .heroName       { font-size: clamp(26px, 8vw, 36px); }
 
-  /* scale down photo */
-  .photoWrap {
-    width: 220px;
-    height: 260px;
-    margin: 0 auto 32px;
-  }
+  /* scale photo */
+  .photoWrap      { width: 220px; height: 260px; margin: 0 auto 32px; }
+  .photo          { width: 170px; height: 220px; border-radius: 110px 110px 80px 80px; }
+  .photoCircleBg  { width: 220px; height: 110px; border-radius: 110px 110px 0 0; }
 
-  .photo {
-    width: 170px;
-    height: 220px;
-    border-radius: 110px 110px 80px 80px;
-  }
-
-  .photoCircleBg {
-    width: 220px;
-    height: 110px;
-    border-radius: 110px 110px 0 0;
-  }
-
-  /* role text */
-  .heroRole { margin-top: 22px; margin-bottom: 28px; font-size: 13px; }
+  /* role text spacing */
+  .heroRole       { margin-top: 22px; margin-bottom: 28px; font-size: 13px; }
 
   /* dark section */
-  .darkSection {
-    padding: 32px 18px;
-    margin: 8px -18px 0;
-    border-radius: 16px;
-    gap: 32px;
-  }
-
-  .darkTitle { font-size: 20px; }
-  .bio       { font-size: 14px; }
-
-  .skillsGrid { grid-template-columns: 1fr 1fr; gap: 10px; }
-  .skillGroup { padding: 14px 16px; }
-  .skillPill  { font-size: 11px; padding: 3px 8px; }
+  .darkSection    { padding: 32px 18px; margin: 8px -18px 0; border-radius: 16px; gap: 32px; }
+  .darkTitle      { font-size: 20px; }
+  .bio            { font-size: 14px; line-height: 1.72; }
+  .skillsGrid     { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .skillGroup     { padding: 14px 16px; }
+  .skillPill      { font-size: 11px; padding: 3px 8px; }
 }

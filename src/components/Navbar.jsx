@@ -81,24 +81,49 @@ export default function Navbar() {
         {open && (
           <motion.nav
             className={styles.mobileMenu}
-            initial={{ opacity: 0, y: -6 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -6 }}
-            transition={{ duration: 0.16 }}
+            initial={{ opacity: 0, y: -8, scale: 0.97 }}
+            animate={{ opacity: 1, y: 0,  scale: 1    }}
+            exit={{    opacity: 0, y: -8, scale: 0.97  }}
+            transition={{ duration: 0.18, ease: [0.25, 0.46, 0.45, 0.94] }}
             aria-label="Mobile navigation"
           >
+            <p className={styles.menuLabel}>Navigation</p>
+
             {NAV.map(({ label, to }, i) => (
               <motion.div
                 key={to}
-                initial={{ opacity: 0, x: -8 }}
+                initial={{ opacity: 0, x: -6 }}
                 animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: i * 0.03 }}
+                transition={{ delay: i * 0.04 }}
               >
                 <NavLink to={to} className={mobLinkClass} onClick={() => setOpen(false)}>
                   {label}
                 </NavLink>
               </motion.div>
             ))}
+
+            <div className={styles.menuDivider} />
+
+            <div className={styles.mobileThemeRow}>
+              <span className={styles.mobileThemeLabel}>
+                {dark ? 'Light mode' : 'Dark mode'}
+              </span>
+              <button
+                className={styles.mobileThemeBtn}
+                onClick={toggle}
+                aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}
+              >
+                <motion.span
+                  key={dark ? 'moon' : 'sun'}
+                  initial={{ opacity: 0, rotate: -20 }}
+                  animate={{ opacity: 1, rotate: 0 }}
+                  transition={{ duration: 0.2 }}
+                  style={{ display: 'flex', alignItems: 'center' }}
+                >
+                  {dark ? <BsSunFill /> : <BsMoonFill />}
+                </motion.span>
+              </button>
+            </div>
           </motion.nav>
         )}
       </AnimatePresence>
