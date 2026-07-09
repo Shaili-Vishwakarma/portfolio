@@ -1,15 +1,15 @@
 .intro {
   font-size: 15px;
   color: var(--text-secondary);
-  line-height: 1.75;
+  line-height: 1.78;
   margin-bottom: 36px;
-  max-width: 560px;
+  max-width: 520px;
 }
 
 .grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 14px;
+  gap: 12px;
 }
 
 .card {
@@ -25,9 +25,9 @@
 }
 
 .card:hover {
-  border-color: var(--blue-grey-border);
-  box-shadow: var(--shadow-hover);
-  transform: translateY(-2px);
+  border-color: rgba(255,107,43,0.35);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+  transform: translateY(-3px);
 }
 
 .iconWrap {
@@ -36,29 +36,35 @@
   justify-content: center;
   width: 42px;
   height: 42px;
-  border-radius: 10px;
-  background: var(--blue-grey-light);
-  color: var(--blue-grey);
+  border-radius: 12px;
+  background: var(--accent-soft);
+  border: 1px solid rgba(255,107,43,0.2);
+  color: var(--accent);
   font-size: 18px;
   flex-shrink: 0;
+  transition: background var(--transition), transform var(--transition);
 }
 
-.info {
-  flex: 1;
-  min-width: 0;
+.card:hover .iconWrap {
+  background: var(--accent);
+  color: #ffffff;
+  transform: scale(1.05);
 }
+
+.info { flex: 1; min-width: 0; }
 
 .label {
   font-size: 13px;
   font-weight: 800;
   color: var(--text);
   margin-bottom: 2px;
+  letter-spacing: -0.01em;
 }
 
 .handle {
   font-size: 12px;
-  font-weight: 600;
-  color: var(--blue-grey);
+  font-weight: 500;
+  color: var(--accent);
   margin-bottom: 4px;
   white-space: nowrap;
   overflow: hidden;
@@ -80,8 +86,8 @@
 }
 
 .card:hover .arrow {
-  color: var(--text);
-  transform: translateX(3px);
+  color: var(--accent);
+  transform: translateX(4px);
 }
 
 @media (max-width: 560px) {
