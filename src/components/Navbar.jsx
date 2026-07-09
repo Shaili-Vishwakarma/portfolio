@@ -76,6 +76,21 @@ export default function Navbar() {
         </div>
       </div>
 
+      {/* Backdrop — dims page behind menu */}
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            className={styles.menuBackdrop}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.18 }}
+            onClick={() => setOpen(false)}
+            aria-hidden="true"
+          />
+        )}
+      </AnimatePresence>
+
       {/* Mobile dropdown */}
       <AnimatePresence>
         {open && (

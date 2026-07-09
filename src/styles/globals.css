@@ -142,6 +142,7 @@ input, textarea { font-family: var(--font); }
 .page-title span { color: var(--accent); }
 
 @media (max-width: 600px) {
-  .page          { padding: 28px 18px 56px; }
+  .page          { padding: 28px 18px 56px; text-align: center; }
   .page-title    { font-size: 22px; margin-bottom: 20px; }
+  .eyebrow       { display: block; }
 }

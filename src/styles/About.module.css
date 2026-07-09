@@ -496,11 +496,14 @@
   /* role text spacing */
   .heroRole       { margin-top: 22px; margin-bottom: 28px; font-size: 13px; }
 
-  /* dark section */
+  /* dark section — center all text */
   .darkSection    { padding: 32px 18px; margin: 8px -18px 0; border-radius: 16px; gap: 32px; }
-  .darkTitle      { font-size: 20px; }
-  .bio            { font-size: 14px; line-height: 1.72; }
-  .skillsGrid     { grid-template-columns: 1fr 1fr; gap: 10px; }
-  .skillGroup     { padding: 14px 16px; }
+  .darkEyebrow    { display: block; text-align: center; }
+  .darkTitle      { font-size: 20px; text-align: center; }
+  .bioBlock       { text-align: center; }
+  .bio            { font-size: 14px; line-height: 1.72; text-align: left; }
+  .skillsWrap     { text-align: center; }
+  .skillsGrid     { grid-template-columns: 1fr 1fr; gap: 10px; text-align: left; }
+  .skillGroup     { padding: 14px 16px; text-align: left; }
   .skillPill      { font-size: 11px; padding: 3px 8px; }
 }
