@@ -13,7 +13,6 @@ import styles from '../styles/About.module.css';
 import kwStyles from '../styles/Highlight.module.css';
 
 const totalTech     = Object.values(skills).flat().length;
-const researchCount = projects.filter(p => p.status.toLowerCase().includes('research')).length;
 
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
