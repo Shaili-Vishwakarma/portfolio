@@ -3,7 +3,7 @@ import profilePhoto from '../assets/profile.jpg';
 
 export const personal = {
   name: "Shaili Vishwakarma",
-  role: "IT Engineering Student at TCET Mumbai",
+  role: "3rd-year IT Engineering · TCET Mumbai",
   email: "shailivish7071@gmail.com",
   github: "https://github.com/Shaili-Vishwakarma",
   linkedin: "https://www.linkedin.com/in/shaili-vishwakarma-772b53323",
@@ -212,7 +212,8 @@ export const education = [
   {
     degree: "B.Tech in Information Technology",
     institution: "Thakur College of Engineering & Technology (TCET), Mumbai",
-    duration: "2023 – 2027",
+    duration: "2024 – 2028",
+    standing: "3rd Year",
     grade: "CGPA: 9.06",
     highlights: [
       "Coursework in Data Structures, Algorithms, DBMS, OS, Computer Networks, AI/ML",

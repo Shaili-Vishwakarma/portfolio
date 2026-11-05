@@ -103,7 +103,7 @@ export default function Achievements() {
                   <div>
                     <h2 className={styles.expRole}>{edu.degree}</h2>
                     <p className={styles.expClient}>{edu.institution}</p>
-                    <p className={styles.expDomain}>{edu.grade}</p>
+                    <p className={styles.expDomain}>{edu.standing} · {edu.grade}</p>
                   </div>
                   <span className={styles.expBadge}>{edu.duration}</span>
                 </div>
