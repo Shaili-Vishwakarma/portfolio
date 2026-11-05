@@ -8,7 +8,7 @@
   width: calc(100% - 48px);
   max-width: var(--max-w);
   height: 54px;
-  background: rgba(17, 17, 17, 0.92);
+  background: rgba(18, 20, 16, 0.92);
   -webkit-backdrop-filter: blur(20px);
   backdrop-filter: blur(20px);
   border-radius: var(--radius-pill);
@@ -32,9 +32,11 @@
 
 /* ── Brand ── */
 .brand {
-  font-size: 13.5px;
-  font-weight: 800;
-  color: #ffffff;
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 400;
+  font-style: italic;
+  color: #F3EFE6;
   letter-spacing: -0.02em;
   white-space: nowrap;
   flex-shrink: 0;
@@ -66,9 +68,9 @@
 }
 
 .navLink.active {
-  color: #ffffff;
-  background: rgba(255, 107, 43, 0.22);
-  font-weight: 700;
+  color: #F3EFE6;
+  background: rgba(212, 180, 131, 0.16);
+  font-weight: 600;
 }
 
 /* ── Controls ── */
@@ -189,9 +191,9 @@
 }
 
 .mobileLink.active {
-  background: rgba(255, 107, 43, 0.15);
+  background: rgba(212, 180, 131, 0.14);
   color: #ffffff;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .mobileLink.active::after {
@@ -199,7 +201,7 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: var(--accent);
+  background: var(--brass);
   flex-shrink: 0;
 }
 
@@ -240,7 +242,7 @@
 }
 
 .mobileThemeBtn:hover {
-  background: rgba(255, 107, 43, 0.2);
+  background: rgba(212, 180, 131, 0.2);
   color: #ffffff;
 }
 
@@ -258,5 +260,5 @@
     right: 8px;
     border-radius: 16px;
   }
-  .brand   { font-size: 12px; }
+  .brand   { font-size: 16px; }
 }

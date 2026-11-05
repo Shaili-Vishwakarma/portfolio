@@ -15,8 +15,10 @@
 }
 
 .name {
-  font-size: 13.5px;
-  font-weight: 700;
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-style: italic;
+  font-weight: 400;
   color: var(--text);
   letter-spacing: -0.02em;
   white-space: nowrap;
@@ -43,7 +45,7 @@
 
 .iconBtn:hover {
   background: var(--accent-soft);
-  border-color: rgba(255,107,43,0.2);
+  border-color: var(--accent-line);
   color: var(--accent);
   transform: translateY(-2px);
 }
