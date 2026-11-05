@@ -4,7 +4,6 @@ import { NavLink } from 'react-router-dom';
 import {
   FaGithub, FaLinkedin, FaTwitter, FaInstagram,
   FaEnvelope, FaFileAlt, FaArrowRight,
-  FaCode, FaTrophy, FaFlask,
 } from 'react-icons/fa';
 import PageWrapper from '../components/PageWrapper';
 import { personal, skills, projects, hackathons, certifications } from '../data/data';
@@ -26,117 +25,38 @@ export default function About() {
   const [imgErr, setImgErr] = useState(false);
   const firstName = personal.name.split(' ')[0];
   const lastName  = personal.name.split(' ').slice(1).join(' ');
+  const stats = [
+    { k: String(projects.length).padStart(2, '0'), l: 'Projects' },
+    { k: String(hackathons.length).padStart(2, '0'), l: 'Finalist' },
+    { k: '9.06', l: 'CGPA' },
+    { k: `${totalTech}+`, l: 'Stack' },
+  ];
 
   return (
     <PageWrapper>
       <motion.div variants={stagger} initial="hidden" animate="show">
 
-        {/* ── Hero: centred, with absolutely-placed annotations ── */}
-        <div className={styles.heroOuter}>
-
-          {/* ── Floating annotations — do NOT affect layout ── */}
-
-          {/* TL: Research focus */}
-          <motion.div
-            className={`${styles.ann} ${styles.annTL}`}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.6, duration: 0.7 }}
-          >
-            <span className={styles.annDot} />
-            <div>
-              <p className={styles.annEye}>Research Focus</p>
-              <p className={styles.annVal}>Data Infrastructure</p>
-              <p className={styles.annSub}>Dataknot · Silent drift detection</p>
-            </div>
-          </motion.div>
-
-          {/* BL: Current work */}
-          <motion.div
-            className={`${styles.ann} ${styles.annBL}`}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.8, duration: 0.7 }}
-          >
-            <FaFlask className={styles.annIcon} />
-            <div>
-              <p className={styles.annEye}>Currently Building</p>
-              <p className={styles.annVal}>NeuroGuard AI</p>
-              <p className={styles.annSub}>99.85% accuracy · EEG · 1D-CNN</p>
-            </div>
-          </motion.div>
-
-          {/* TR: Projects stat */}
-          <motion.div
-            className={`${styles.ann} ${styles.annTR}`}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.7, duration: 0.7 }}
-          >
-            <FaCode className={styles.annIcon} />
-            <div>
-              <p className={styles.annNum}>{projects.length}</p>
-              <p className={styles.annEye}>Projects shipped</p>
-            </div>
-          </motion.div>
-
-          {/* BR: Hackathon + certs */}
-          <motion.div
-            className={`${styles.ann} ${styles.annBR}`}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.9, duration: 0.7 }}
-          >
-            <FaTrophy className={styles.annIcon} />
-            <div>
-              <p className={styles.annNum}>{hackathons.length} Finalist</p>
-              <p className={styles.annEye}>Hackathons · {certifications.length} Certs</p>
-            </div>
-          </motion.div>
-
-          {/* BC: Technologies */}
-          <motion.div
-            className={`${styles.ann} ${styles.annBC}`}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 1.0, duration: 0.7 }}
-          >
-            <p className={styles.annNum}>{totalTech}+</p>
-            <p className={styles.annEye}>Technologies · CGPA 9.06</p>
-          </motion.div>
-
-          {/* ── Centred hero content ── */}
-          <motion.div className={styles.heroBlock} variants={fadeUp}>
-            <div className={styles.greetBadge}>Hello! 👋</div>
-
+        <div className={styles.hero}>
+          <motion.div className={styles.heroCopy} variants={fadeUp}>
+            <p className={styles.kicker}>
+              <span>03</span>
+              Third year · IT Engineering
+            </p>
             <h1 className={styles.heroName}>
-              I'm <span className={styles.accent}>{firstName}</span> {lastName},
+              <span className={styles.first}>{firstName}</span>
+              <span className={styles.last}>{lastName}</span>
             </h1>
-            <p className={styles.heroRole}>Full Stack Developer · AI/ML · Freelancer</p>
-
-            <div className={styles.photoWrap}>
-              <div className={styles.photoCircleBg} />
-              <div className={styles.photo}>
-                {!imgErr
-                  ? <img src={personal.photo} alt={personal.name} onError={() => setImgErr(true)} />
-                  : (
-                    <div className={styles.photoFallback}>
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4">
-                        <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2" />
-                        <circle cx="12" cy="7" r="4" />
-                      </svg>
-                    </div>
-                  )
-                }
-              </div>
-            </div>
+            <p className={styles.heroRole}>
+              Full-stack engineer working across AI systems, data infrastructure, and production software.
+            </p>
+            <p className={styles.heroMeta}>{personal.role} · {certifications.length} certifications</p>
 
             <div className={styles.heroCtas}>
               <NavLink to="/projects" className={styles.btnPrimary}>
-                View My Work <FaArrowRight size={12} />
+                Selected work <FaArrowRight size={11} />
               </NavLink>
               <a href={personal.resume} className={styles.btnOutline} target="_blank" rel="noreferrer">
-                Download Resume
+                Resume
               </a>
             </div>
 
@@ -150,7 +70,37 @@ export default function About() {
             </div>
           </motion.div>
 
-        </div>{/* end heroOuter */}
+          <motion.div className={styles.portraitCol} variants={fadeUp}>
+            <div className={styles.frame}>
+              <span className={styles.corner} data-c="tl" />
+              <span className={styles.corner} data-c="tr" />
+              <span className={styles.corner} data-c="bl" />
+              <span className={styles.corner} data-c="br" />
+              <div className={styles.photo}>
+                {!imgErr
+                  ? <img src={personal.photo} alt={personal.name} onError={() => setImgErr(true)} />
+                  : (
+                    <div className={styles.photoFallback}>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4">
+                        <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2" />
+                        <circle cx="12" cy="7" r="4" />
+                      </svg>
+                    </div>
+                  )
+                }
+              </div>
+              <p className={styles.frameCaption}>TCET Mumbai · 2024–2028</p>
+            </div>
+            <dl className={styles.stats}>
+              {stats.map(({ k, l }) => (
+                <div key={l} className={styles.stat}>
+                  <dt>{l}</dt>
+                  <dd>{k}</dd>
+                </div>
+              ))}
+            </dl>
+          </motion.div>
+        </div>
 
         {/* ── Dark section: Bio + Skills ── */}
         <motion.div className={styles.darkSection} variants={fadeUp}>
