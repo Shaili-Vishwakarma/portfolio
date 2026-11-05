@@ -25,7 +25,7 @@
 }
 
 .card:hover {
-  border-color: rgba(255,107,43,0.35);
+  border-color: var(--accent-line);
   box-shadow: 0 4px 20px rgba(0,0,0,0.06);
   transform: translateY(-3px);
 }
@@ -38,7 +38,7 @@
   height: 42px;
   border-radius: 12px;
   background: var(--accent-soft);
-  border: 1px solid rgba(255,107,43,0.2);
+  border: 1px solid var(--accent-line);
   color: var(--accent);
   font-size: 18px;
   flex-shrink: 0;
