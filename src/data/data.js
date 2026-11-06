@@ -158,6 +158,12 @@ export const projects = [
 
 export const hackathons = [
   {
+    name: "Smart India Hackathon (SIH) 2026",
+    organizer: "Ministry of Education & AICTE",
+    year: "2026 · Current",
+    description: "Selected in TCET internal college rounds and successfully submitted solutions for 2 problem statements (PS), currently advancing through national evaluation."
+  },
+  {
     name: "PixxelHack Webathon 2025",
     organizer: "TCET-ACM-SIGITE",
     year: "2025",
@@ -314,6 +320,25 @@ export const timeline = [
     highlightMetric: "6 Heuristic Rules · SHA-256 Fingerprinting"
   },
   {
+    id: "sih-2026",
+    period: "2026 · Current",
+    year: "2026",
+    category: "National Hackathon",
+    badge: "Active · Internal Round Selected",
+    title: "Smart India Hackathon (SIH) 2026",
+    role: "Team Lead & Core Builder",
+    organization: "Ministry of Education & AICTE",
+    summary: "Selected in TCET internal college rounds for Smart India Hackathon 2026. Successfully engineered and submitted comprehensive solutions for 2 problem statements (PS), currently advancing through the national-level evaluation track.",
+    stack: ["SIH 2026", "2 Problem Statements", "National Evaluation", "Rapid Prototyping"],
+    type: "hackathon",
+    link: "/achievements",
+    linkType: "internal",
+    linkText: "View Hackathons",
+    icon: "trophy",
+    active: true,
+    highlightMetric: "Selected in Internal Rounds · 2 PS Submitted"
+  },
+  {
     id: "lakshya",
     period: "2025",
     year: "2025",
@@ -431,22 +456,22 @@ export const timeline = [
   },
   {
     id: "hackathons-cluster",
-    period: "2025",
-    year: "2025",
+    period: "2025 – 2026",
+    year: "2025–2026",
     category: "National Hackathons",
-    badge: "4x Finalist",
+    badge: "5x Finalist",
     title: "National Hackathon Finalist Track",
     role: "Team Lead & Core Builder",
-    organization: "SIH · MumbaiHacks · eRaksha · PixxelHack",
-    summary: "Selected as finalist across premier national competitive hackathons: Smart India Hackathon (Govt of India), MumbaiHacks (Mumbai's premier tech fest), eRaksha (IIT Delhi), and PixxelHack (Rank 11 Nationwide).",
+    organization: "SIH (2025 & 2026) · MumbaiHacks · eRaksha · PixxelHack",
+    summary: "Selected as finalist across premier national competitive hackathons: Smart India Hackathon 2026 (Internal Rounds selected, 2 PS submitted), SIH 2025 (College Finalist), MumbaiHacks, eRaksha (IIT Delhi), and PixxelHack (Rank 11 Nationwide).",
     stack: ["Smart India Hackathon", "MumbaiHacks", "IIT Delhi eRaksha", "PixxelHack"],
     type: "hackathon",
     link: "/achievements",
     linkType: "internal",
     linkText: "View All Honors",
     icon: "trophy",
-    active: false,
-    highlightMetric: "SIH, IIT Delhi, PixxelHack Top 11"
+    active: true,
+    highlightMetric: "SIH '26 (2 PS), PixxelHack Top 11"
   },
   {
     id: "education",
