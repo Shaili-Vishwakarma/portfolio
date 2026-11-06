@@ -1,17 +1,46 @@
 import { useState } from 'react';
+import { NavLink } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FaHammer, FaCertificate, FaBriefcase, FaGraduationCap, FaArrowRight } from 'react-icons/fa';
+import {
+  FaHammer, FaCertificate, FaBriefcase, FaGraduationCap, FaArrowRight,
+  FaShieldAlt, FaAward, FaCodeBranch, FaBrain, FaCube, FaDatabase,
+  FaTrophy, FaExternalLinkAlt, FaStream, FaLaptopCode
+} from 'react-icons/fa';
 import PageWrapper from '../components/PageWrapper';
-import { hackathons, certifications, experience, education } from '../data/data';
+import { hackathons, certifications, experience, education, timeline } from '../data/data';
 import { highlight } from '../utils/highlight';
 import styles from '../styles/Achievements.module.css';
 import kwStyles from '../styles/Highlight.module.css';
 
 const TABS = [
-  { key: 'experience',  label: 'Experience', icon: FaBriefcase },
-  { key: 'education',   label: 'Education',  icon: FaGraduationCap },
-  { key: 'highlights',  label: 'Highlights', icon: FaHammer },
+  { key: 'timeline',    label: 'Progress Timeline', icon: FaStream },
+  { key: 'experience',  label: 'Experience',        icon: FaBriefcase },
+  { key: 'education',   label: 'Education',         icon: FaGraduationCap },
+  { key: 'highlights',  label: 'Highlights',        icon: FaHammer },
 ];
+
+const FILTERS = [
+  { key: 'all',        label: 'All Milestones' },
+  { key: 'project',    label: 'Projects & Systems' },
+  { key: 'hackathon',  label: 'Hackathons & Honors' },
+  { key: 'opensource', label: 'Open Source' },
+  { key: 'client',     label: 'Client Work' },
+];
+
+const renderTimelineIcon = (iconName) => {
+  switch (iconName) {
+    case 'shield':     return <FaShieldAlt />;
+    case 'award':      return <FaAward />;
+    case 'code':       return <FaCodeBranch />;
+    case 'briefcase':  return <FaBriefcase />;
+    case 'brain':      return <FaBrain />;
+    case 'cube':       return <FaCube />;
+    case 'database':   return <FaDatabase />;
+    case 'trophy':     return <FaTrophy />;
+    case 'graduation': return <FaGraduationCap />;
+    default:           return <FaLaptopCode />;
+  }
+};
 
 const panelAnim = {
   initial:  { opacity: 0, y: 12 },
@@ -20,7 +49,12 @@ const panelAnim = {
 };
 
 export default function Achievements() {
-  const [active, setActive] = useState('experience');
+  const [active, setActive] = useState('timeline');
+  const [filter, setFilter] = useState('all');
+
+  const filteredTimeline = filter === 'all'
+    ? timeline
+    : timeline.filter(item => item.type === filter);
 
   return (
     <PageWrapper>
@@ -48,6 +82,94 @@ export default function Achievements() {
       {/* ── Panels ── */}
       <AnimatePresence mode="wait">
 
+        {/* ── Progress Timeline Tab ── */}
+        {active === 'timeline' && (
+          <motion.div
+            key="timeline"
+            className={styles.panel}
+            initial={panelAnim.initial}
+            animate={panelAnim.animate}
+            exit={panelAnim.exit}
+          >
+            <div className={styles.timelineContainer}>
+              {/* Filter bar */}
+              <div className={styles.filterBar} role="group" aria-label="Filter milestones">
+                {FILTERS.map(({ key, label }) => (
+                  <button
+                    key={key}
+                    type="button"
+                    className={`${styles.filterBtn} ${filter === key ? styles.filterActive : ''}`}
+                    onClick={() => setFilter(key)}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+
+              {/* Timeline track */}
+              <div className={styles.timelineTrack}>
+                {filteredTimeline.map((item, i) => (
+                  <motion.div
+                    key={item.id}
+                    className={styles.timelineItem}
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0, transition: { duration: 0.4, delay: i * 0.05 } }}
+                  >
+                    <div className={`${styles.timelineNode} ${item.active ? styles.activeNode : ''}`} aria-hidden="true">
+                      {renderTimelineIcon(item.icon)}
+                    </div>
+
+                    <div className={styles.timelineCard}>
+                      <div className={styles.timelineTop}>
+                        <div className={styles.badgeRow}>
+                          <span className={styles.periodBadge}>{item.period}</span>
+                          <span className={styles.categoryPill}>{item.category}</span>
+                          {item.active && (
+                            <span className={styles.activePill}>
+                              <span className={styles.pulseDot} /> Active
+                            </span>
+                          )}
+                        </div>
+                        {item.highlightMetric && (
+                          <span className={styles.metricPill}>{item.highlightMetric}</span>
+                        )}
+                      </div>
+
+                      <h2 className={styles.cardTitle}>{item.title}</h2>
+                      <div className={styles.cardSubRow}>
+                        <span className={styles.cardRole}>{item.role}</span>
+                        <span>·</span>
+                        <span className={styles.cardOrg}>{item.organization}</span>
+                      </div>
+
+                      <p className={styles.cardSummary}>{highlight(item.summary, kwStyles.kw)}</p>
+
+                      <div className={styles.tagRow}>
+                        {item.stack.map(tag => (
+                          <span key={tag} className={styles.tagPill}>{tag}</span>
+                        ))}
+                      </div>
+
+                      {item.link && (
+                        item.linkType === 'internal' ? (
+                          <NavLink to={item.link} className={styles.cardAction}>
+                            {item.linkText} <FaArrowRight size={10} />
+                          </NavLink>
+                        ) : (
+                          <a href={item.link} target="_blank" rel="noreferrer" className={styles.cardAction}>
+                            {item.linkText} <FaExternalLinkAlt size={10} />
+                          </a>
+                        )
+                      )}
+                    </div>
+                  </motion.div>
+                ))}
+              </div>
+            </div>
+          </motion.div>
+        )}
+
+        {/* ── Experience Tab ── */}
         {active === 'experience' && (
           <motion.div
             key="experience"
@@ -58,7 +180,7 @@ export default function Achievements() {
           >
             {experience.map((exp, i) => (
               <motion.div
-                key={exp.role}
+                key={exp.role + exp.client}
                 className={styles.expCard}
                 initial={{ opacity: 0, y: 18 }}
                 animate={{ opacity: 1, y: 0, transition: { duration: 0.4, delay: i * 0.08 } }}
@@ -84,6 +206,7 @@ export default function Achievements() {
           </motion.div>
         )}
 
+        {/* ── Education Tab ── */}
         {active === 'education' && (
           <motion.div
             key="education"
@@ -120,6 +243,7 @@ export default function Achievements() {
           </motion.div>
         )}
 
+        {/* ── Highlights (Hackathons & Certifications) Tab ── */}
         {active === 'highlights' && (
           <motion.div
             key="highlights"
@@ -164,10 +288,10 @@ export default function Achievements() {
                     <p className={styles.certName}>{cert.name}</p>
                     <p className={styles.certMeta}>{cert.issuer} · {cert.year}</p>
                     {cert.link !== '#' && (
-                        <a href={cert.link} target="_blank" rel="noreferrer" className={styles.certLink}>
-                          View Certificate <FaArrowRight size={10} />
-                        </a>
-                      )}
+                      <a href={cert.link} target="_blank" rel="noreferrer" className={styles.certLink}>
+                        View Certificate <FaArrowRight size={10} />
+                      </a>
+                    )}
                   </div>
                 </motion.div>
               ))}
