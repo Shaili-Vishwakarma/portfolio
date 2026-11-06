@@ -168,6 +168,9 @@
   aspect-ratio: 4 / 5;
   overflow: hidden;
   background: var(--bg3);
+  position: relative;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 .photo img {
@@ -176,6 +179,10 @@
   object-fit: cover;
   object-position: top center;
   filter: saturate(0.88) contrast(1.04);
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
+  pointer-events: auto;
 }
 
 .photoFallback {

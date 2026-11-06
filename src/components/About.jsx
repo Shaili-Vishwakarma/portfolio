@@ -49,6 +49,9 @@ export default function About() {
                     src={personal.photo}
                     alt={personal.name}
                     onError={() => setImgError(true)}
+                    draggable="false"
+                    onContextMenu={(e) => e.preventDefault()}
+                    loading="eager"
                   />
                 ) : (
                   <PhotoFallback />

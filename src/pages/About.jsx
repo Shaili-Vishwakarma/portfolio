@@ -54,18 +54,18 @@ export default function About() {
               <NavLink to="/projects" className={styles.btnPrimary}>
                 Selected work <FaArrowRight size={11} />
               </NavLink>
-              <a href={personal.resume} className={styles.btnOutline} target="_blank" rel="noreferrer">
+              <a href={personal.resume} className={styles.btnOutline} target="_blank" rel="noopener noreferrer">
                 Resume
               </a>
             </div>
 
             <div className={styles.socialRow}>
-              <a href={personal.github}    target="_blank" rel="noreferrer" className={styles.socialLink} aria-label="GitHub"><FaGithub /></a>
-              <a href={personal.linkedin}  target="_blank" rel="noreferrer" className={styles.socialLink} aria-label="LinkedIn"><FaLinkedin /></a>
-              <a href={personal.twitter}   target="_blank" rel="noreferrer" className={styles.socialLink} aria-label="Twitter"><FaTwitter /></a>
-              <a href={personal.instagram} target="_blank" rel="noreferrer" className={styles.socialLink} aria-label="Instagram"><FaInstagram /></a>
+              <a href={personal.github}    target="_blank" rel="noopener noreferrer" className={styles.socialLink} aria-label="GitHub"><FaGithub /></a>
+              <a href={personal.linkedin}  target="_blank" rel="noopener noreferrer" className={styles.socialLink} aria-label="LinkedIn"><FaLinkedin /></a>
+              <a href={personal.twitter}   target="_blank" rel="noopener noreferrer" className={styles.socialLink} aria-label="Twitter"><FaTwitter /></a>
+              <a href={personal.instagram} target="_blank" rel="noopener noreferrer" className={styles.socialLink} aria-label="Instagram"><FaInstagram /></a>
               <a href={`mailto:${personal.email}`} className={styles.socialLink} aria-label="Email"><FaEnvelope /></a>
-              <a href={personal.resume} target="_blank" rel="noreferrer" className={styles.socialLink} aria-label="Resume"><FaFileAlt /></a>
+              <a href={personal.resume} target="_blank" rel="noopener noreferrer" className={styles.socialLink} aria-label="Resume"><FaFileAlt /></a>
             </div>
           </motion.div>
 
@@ -77,7 +77,16 @@ export default function About() {
               <span className={styles.corner} data-c="br" />
               <div className={styles.photo}>
                 {!imgErr
-                  ? <img src={personal.photo} alt={personal.name} onError={() => setImgErr(true)} />
+                  ? (
+                    <img
+                      src={personal.photo}
+                      alt={personal.name}
+                      onError={() => setImgErr(true)}
+                      draggable="false"
+                      onContextMenu={(e) => e.preventDefault()}
+                      loading="eager"
+                    />
+                  )
                   : (
                     <div className={styles.photoFallback}>
                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4">
