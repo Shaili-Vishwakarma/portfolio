@@ -1,6 +1,5 @@
 import profilePhoto from '../assets/profile.jpg';
 
-
 export const personal = {
   name: "Shaili Vishwakarma",
   role: "3rd-year IT Engineering · TCET Mumbai",
@@ -13,22 +12,58 @@ export const personal = {
   photo: profilePhoto,
   bio: [
     "I'm Shaili Vishwakarma, a 3rd-year IT Engineering student at TCET Mumbai — and honestly, I just really love building things that matter.",
-    "I've shipped a production website for a real client, built a clinical AI that detects neurological disorders from brainwave signals at 99.85% accuracy, put together a multi-agent emergency response system with a live 3D digital twin, and I'm currently deep in research on data infrastructure that stops silent failures before they break AI pipelines.",
+    "I've architected Claimora, an enterprise forensic warranty fraud platform with SHA-256 fingerprinting and Spring Boot, built Lakshya (PixxelHack Top 11) using Gemini AI, shipped a production website for an industrial client, trained a clinical AI for EEG classification at 99.85% accuracy, and contributed to open-source at RUXAILAB.",
     "I'm always looking to connect with people who are building something meaningful. Whether it's a collaboration, an internship, or just a good conversation about a hard problem — I'd love to be part of it."
   ],
   tags: ["Open to Opportunities", "Hackathon Builder", "AI/ML Explorer", "Full Stack Developer"]
-}
+};
 
 export const skills = {
-  Languages: ["Python", "JavaScript", "C++", "Java"],
-  Frontend: ["React", "Three.js", "Framer Motion", "HTML5", "CSS3"],
-  Backend: ["Node.js", "Express.js", "FastAPI", "Flask", "LangChain", "LangGraph"],
-  Database: ["MongoDB", "PostgreSQL", "MySQL", "InfluxDB", "Neo4j"],
-  "AI / ML": ["TensorFlow", "Keras", "Scikit-learn", "SHAP", "OpenAI API"],
-  Tools: ["Git", "Docker", "Vercel", "Vite", "Socket.io", "Cloudinary"],
-}
+  Languages: ["Python", "JavaScript", "TypeScript", "Java", "C++", "SQL"],
+  Frontend: ["React", "Angular", "Next.js", "Three.js", "Framer Motion", "Tailwind CSS", "HTML5", "CSS3"],
+  Backend: ["Spring Boot", "Node.js", "Express.js", "FastAPI", "Flask", "LangChain", "LangGraph"],
+  Database: ["PostgreSQL", "MongoDB", "MySQL", "Supabase", "InfluxDB", "Neo4j"],
+  "AI / ML": ["Google Gemini AI", "TensorFlow", "Keras", "Scikit-learn", "SHAP", "Grad-CAM", "OpenAI API"],
+  Tools: ["Git", "Docker", "Apache PDFBox", "Tess4J", "Vercel", "Vite", "Socket.io", "Cloudinary"],
+};
 
 export const projects = [
+  {
+    name: "Claimora",
+    headline: "Forensic warranty claims investigation and fraud-risk analysis platform.",
+    sub: "Enterprise-grade forensic investigation platform engineered to automate warranty fraud detection, accelerate claim triage, and enforce an immutable, append-only chain of custody. Pairs SHA-256 document fingerprinting, Tess4J & Apache PDFBox OCR extraction, and a pluggable 6-rule heuristic risk engine with an interactive Visual Evidence Graph.",
+    stack: ["Java 17", "Spring Boot", "Angular", "TypeScript", "PostgreSQL", "Apache PDFBox", "Tess4J", "Docker", "REST API"],
+    github: "https://github.com/Shaili-Vishwakarma/Claimora",
+    live: null,
+    type: "Enterprise Security Platform · Forensic Investigation",
+    status: "Active Development · Oct 2024 – Present",
+    subheadline: "Claimora turns warranty fraud detection into a transparent forensic science. By pairing cryptographic document fingerprinting (SHA-256), automated OCR extraction (Apache PDFBox & Tess4J), a pluggable multi-heuristic fraud risk engine, and an interactive Visual Evidence Graph, Claimora empowers risk teams to uncover sophisticated cross-claim warranty abuse before payout.",
+    features: [
+      "Digital Fingerprinting & Deduplication: Hashes evidence documents with SHA-256 upon ingestion to uncover cross-claim re-use and digital invoice/photo tampering across unrelated claims.",
+      "Automated OCR Extraction: Tess4J & Apache PDFBox extract serial numbers, purchase dates, invoice numbers, and line items into structured JSON payloads with manual correction audits.",
+      "Pluggable Fraud Detection Rules Engine: Evaluates 6 forensic heuristics (Duplicate Invoice, Serial Reuse within 90 days, Date Conflict, Invoice Mismatch, Duplicate Photo, Repair Parts Mismatch) with composite risk scoring (0–100).",
+      "Append-Only Investigation Trail: Strict state machine transitions (OPEN → UNDER_INVESTIGATION → RESOLVED/DISMISSED) requiring mandatory justifications; rejects any modification attempt with HTTP 405 Method Not Allowed.",
+      "Interactive Visual Evidence Graph: Relational node diagram mapping flagged fraud findings directly to conflicting documents and cross-claim duplicate evidence."
+    ]
+  },
+  {
+    name: "Lakshya (लक्ष्य)",
+    headline: "AI-powered gamified learning roadmap & execution engine — PixxelHack Top 11.",
+    sub: "Turn ambitious goals into clear, gamified daily execution with real-time AI guidance. Built for students and exam aspirants with dynamic AI Island Roadmaps, a grounded Gemini AI study companion (Saathi), smart timetable scheduling, and Pomodoro focus tracking.",
+    stack: ["Next.js 16", "TypeScript", "Google Gemini AI", "Supabase", "Tailwind CSS", "Framer Motion", "Recharts", "TipTap"],
+    github: "https://github.com/Vidhi-web/Lakshya-pixelhack",
+    live: null,
+    type: "AI & Productivity Platform · PixxelHack Finalist",
+    status: "Completed · Rank 11 National Finalist",
+    subheadline: "Built for PixxelHack Webathon (TCET-ACM-SIGITE) and ranked 11th nationwide, Lakshya replaces static to-do lists with an adaptive AI Island Roadmap. Powered by Google Gemini AI and Supabase, it gamifies ambitious academic and career goals into sequential quest milestones, daily adaptive planning, focus tracking, and personalized AI coaching.",
+    features: [
+      "AI Island Roadmap: Dynamically generates 5–6 sequential phase islands tailored to goal categories (Placements, GATE, UPSC, DSA) with Duolingo-style XP progression, boss levels, and quest rewards.",
+      "Saathi AI Study Companion: Real-time contextual assistant powered by Google Gemini with semantic goal mismatch validation and personalized guidance grounded in user streaks and pending tasks.",
+      "Daily Planner & Adaptive Schedule: Smart task distribution (max 3/day) across customized sleep/wake hours with on-demand task pull-in and 1-click calendar sync.",
+      "Pomodoro Focus Engine & Session Logger: Integrated timer with custom presets, ambient completion alerts, and automated deep-work hour logging to Supabase.",
+      "Productivity Analytics: Dream Meter readiness index with interactive Recharts trends, completion area graphs, and TipTap rich-text notes with tagging."
+    ]
+  },
   {
     name: "Dataknot",
     headline: "Stop silent data failures before they break your analytics or AI.",
@@ -119,9 +154,15 @@ export const projects = [
       "PWA with service worker, responsive mobile layout, localStorage-persisted dark mode, and Docker + AWS Elastic Beanstalk deployment config."
     ]
   }
-]
+];
 
 export const hackathons = [
+  {
+    name: "PixxelHack Webathon 2025",
+    organizer: "TCET-ACM-SIGITE",
+    year: "2025",
+    description: "Ranked 11th nationwide for architecting Lakshya — an AI-powered gamified learning roadmap and execution engine with Google Gemini."
+  },
   {
     name: "Smart India Hackathon 2025",
     organizer: "Government of India",
@@ -140,9 +181,15 @@ export const hackathons = [
     year: "2025",
     description: "Selected and recognized at IIT Delhi's national tech hackathon."
   }
-]
+];
 
 export const certifications = [
+  {
+    name: "PixxelHack Webathon — Rank 11 Finalist & Merit Certificate",
+    issuer: "TCET-ACM-SIGITE",
+    year: "2025",
+    link: "#"
+  },
   {
     name: "Sigma 8.0 Full Stack Course",
     issuer: "Apna College",
@@ -179,9 +226,32 @@ export const certifications = [
     year: "2024",
     link: "#"
   }
-]
+];
 
 export const experience = [
+  {
+    role: "Lead Architect & Developer",
+    client: "Claimora",
+    domain: "Enterprise Security & Digital Forensics",
+    duration: "Oct 2024 – Present",
+    points: [
+      "Architected an evidence-centric warranty fraud investigation platform pairing Java 17, Spring Boot, and Angular",
+      "Designed a pluggable 6-rule heuristic fraud detection engine with composite risk scoring and idempotent findings",
+      "Engineered SHA-256 cryptographic document fingerprinting and automated OCR extraction using Tess4J and Apache PDFBox",
+      "Enforced an immutable, append-only investigation audit trail with HTTP 405 protection against tampering"
+    ]
+  },
+  {
+    role: "Open Source Contributor",
+    client: "RUXAILAB (Uramaki Lab)",
+    domain: "Human-Centered AI & Remote UX Testing",
+    duration: "2024 – 2025",
+    points: [
+      "Contributed to RUXAILAB — an open-source platform democratizing remote user experience (UX) research and AI-assisted usability testing",
+      "Collaborated on toolchains supporting automated heuristic evaluations, participant feedback modules, and WCAG-compliant accessibility testing",
+      "Participated in open-source discussions, issue triage, and code contributions adhering to international open-source community standards"
+    ]
+  },
   {
     role: "Freelance Web Developer",
     client: "Classic Enterprises, Mumbai",
@@ -206,7 +276,7 @@ export const experience = [
       "Validating core architecture, enforcement mechanisms, and real-world problem fit through research and peer literature review"
     ]
   }
-]
+];
 
 export const education = [
   {
@@ -221,4 +291,178 @@ export const education = [
       "Rank 9 at National Level Mathematics Olympiad II within TCET"
     ]
   }
-]
+];
+
+export const timeline = [
+  {
+    id: "claimora",
+    period: "Oct 2024 – Present",
+    year: "2024–Present",
+    category: "Flagship Platform",
+    badge: "Active",
+    title: "Claimora — Forensic Warranty Fraud Analysis Platform",
+    role: "Lead Architect & Full Stack Developer",
+    organization: "Enterprise Digital Forensics",
+    summary: "Architected an evidence-centric digital forensics platform designed to detect cross-claim warranty fraud and enforce an immutable chain of custody. Features cryptographic SHA-256 document deduplication, automated OCR extraction via Apache PDFBox & Tess4J, a 6-rule heuristic risk engine, and an interactive Visual Evidence Graph with append-only HTTP 405 audit safeguards.",
+    stack: ["Java 17", "Spring Boot", "Angular", "TypeScript", "PostgreSQL", "Tess4J", "Apache PDFBox", "Docker"],
+    type: "project",
+    link: "/projects",
+    linkType: "internal",
+    linkText: "View Project Specs",
+    icon: "shield",
+    active: true,
+    highlightMetric: "6 Heuristic Rules · SHA-256 Fingerprinting"
+  },
+  {
+    id: "lakshya",
+    period: "2025",
+    year: "2025",
+    category: "PixxelHack · Rank 11",
+    badge: "Top 11 Finalist",
+    title: "Lakshya (लक्ष्य) — AI Learning Roadmap Engine",
+    role: "Full Stack & AI Engineer",
+    organization: "PixxelHack Webathon (TCET-ACM-SIGITE)",
+    summary: "Ranked 11th nationwide for architecting an AI-powered gamified learning and execution platform. Replaces static to-do lists with dynamic Gemini AI Island Roadmaps, a grounded Saathi AI study assistant, smart timetable distribution (max 3/day to prevent burnout), and automated Pomodoro session tracking in Supabase.",
+    stack: ["Next.js 16", "TypeScript", "Google Gemini AI", "Supabase", "Tailwind CSS", "Recharts", "TipTap"],
+    type: "hackathon",
+    link: "https://github.com/Vidhi-web/Lakshya-pixelhack",
+    linkType: "external",
+    linkText: "GitHub Repository",
+    icon: "award",
+    active: false,
+    highlightMetric: "Rank 11 Nationwide · Merit Certificate"
+  },
+  {
+    id: "ruxailab",
+    period: "2024 – 2025",
+    year: "2024–2025",
+    category: "Open Source",
+    badge: "Contributor",
+    title: "RUXAILAB Open Source Contribution",
+    role: "Open Source Contributor",
+    organization: "RUXAILAB (Remote User Experience AI Lab)",
+    summary: "Contributed to RUXAILAB's open-source human-centered AI evaluation suite. Supported development on remote usability testing toolchains, automated heuristic evaluation modules, and WCAG-compliant accessibility inspection systems for global UX research.",
+    stack: ["Vue.js", "Open Source", "Human-Centered AI", "Accessibility", "UX Research"],
+    type: "opensource",
+    link: "https://github.com/ruxailab",
+    linkType: "external",
+    linkText: "Organization Profile",
+    icon: "code",
+    active: false,
+    highlightMetric: "Global Usability Lab Contribution"
+  },
+  {
+    id: "classic-enterprises",
+    period: "March 2026",
+    year: "2026",
+    category: "Production Client",
+    badge: "Shipped & Live",
+    title: "Classic Enterprises — Industrial Manufacturer Website",
+    role: "Freelance Full Stack Developer",
+    organization: "Classic Enterprises, Mumbai",
+    summary: "Delivered an end-to-end production web showcase for an ISO 9001:2015 certified cable tray manufacturer. Built a secure Vercel Serverless enquiry API with in-memory IP rate limiting, input sanitization, Nodemailer HTML mailer, and interactive specification showcases.",
+    stack: ["React", "Vite", "Node.js", "Vercel Serverless", "Nodemailer", "Framer Motion"],
+    type: "client",
+    link: "https://classic-enterprises.vercel.app",
+    linkType: "external",
+    linkText: "Visit Live Site",
+    icon: "briefcase",
+    active: false,
+    highlightMetric: "ISO 9001:2015 Manufacturer"
+  },
+  {
+    id: "neuroguard",
+    period: "2025",
+    year: "2025",
+    category: "Deep Learning Research",
+    badge: "99.85% Accuracy",
+    title: "NeuroGuard AI — EEG Neurological Analysis",
+    role: "Independent ML Researcher",
+    organization: "Clinical AI Research",
+    summary: "Engineered a custom 1D-CNN deep learning model classifying neurological conditions from 10-channel EEG brainwave signals. Attained 99.85% accuracy on 2,132 samples with sub-100ms CPU inference, integrating Grad-CAM and SHAP attribution for clinical transparency.",
+    stack: ["Python", "Flask", "TensorFlow", "Grad-CAM", "SHAP", "Plotly.js", "Twilio"],
+    type: "project",
+    link: "https://github.com/yadav-arjun/neuroguard-ai",
+    linkType: "external",
+    linkText: "GitHub Repository",
+    icon: "brain",
+    active: false,
+    highlightMetric: "99.85% Accuracy · Sub-100ms CPU Inference"
+  },
+  {
+    id: "guardiantwin",
+    period: "2025",
+    year: "2025",
+    category: "Multi-Agent AI",
+    badge: "5 Autonomous Agents",
+    title: "GuardianTwin — 3D Emergency Digital Twin",
+    role: "Systems Developer",
+    organization: "AI Simulation Lab",
+    summary: "Orchestrated 5 autonomous AI agents over a real-time 3D building digital twin. Utilized LangGraph and A* pathfinding across a 1,600-node graph to predict cellular-automata fire spread and steer occupants away from dynamic hazard zones.",
+    stack: ["Python", "FastAPI", "LangGraph", "LangChain", "Three.js", "MongoDB", "Docker"],
+    type: "project",
+    link: "https://github.com/Shaili-Vishwakarma/GuardianTwin",
+    linkType: "external",
+    linkText: "GitHub Repository",
+    icon: "cube",
+    active: false,
+    highlightMetric: "LangGraph Multi-Agent · Three.js 3D Twin"
+  },
+  {
+    id: "dataknot",
+    period: "2024 – Present",
+    year: "2024–Present",
+    category: "Data Infrastructure",
+    badge: "Research",
+    title: "Dataknot — Active Metadata & Data Contract Graph",
+    role: "Co-Researcher",
+    organization: "Collaborative Research",
+    summary: "Researching an active metadata graph platform that continuously learns query behavior across enterprise data stacks to auto-generate data contracts and flag silent schema drift before AI models or analytics corrupt.",
+    stack: ["Data Lineage", "Metadata Graph", "Data Contracts", "Enterprise AI Safety"],
+    type: "project",
+    link: "/projects",
+    linkType: "internal",
+    linkText: "View Project Specs",
+    icon: "database",
+    active: true,
+    highlightMetric: "Silent Drift Detection Engine"
+  },
+  {
+    id: "hackathons-cluster",
+    period: "2025",
+    year: "2025",
+    category: "National Hackathons",
+    badge: "4x Finalist",
+    title: "National Hackathon Finalist Track",
+    role: "Team Lead & Core Builder",
+    organization: "SIH · MumbaiHacks · eRaksha · PixxelHack",
+    summary: "Selected as finalist across premier national competitive hackathons: Smart India Hackathon (Govt of India), MumbaiHacks (Mumbai's premier tech fest), eRaksha (IIT Delhi), and PixxelHack (Rank 11 Nationwide).",
+    stack: ["Smart India Hackathon", "MumbaiHacks", "IIT Delhi eRaksha", "PixxelHack"],
+    type: "hackathon",
+    link: "/achievements",
+    linkType: "internal",
+    linkText: "View All Honors",
+    icon: "trophy",
+    active: false,
+    highlightMetric: "SIH, IIT Delhi, PixxelHack Top 11"
+  },
+  {
+    id: "education",
+    period: "2024 – 2028",
+    year: "2024–2028",
+    category: "Academic Foundation",
+    badge: "CGPA 9.06",
+    title: "B.Tech in Information Technology",
+    role: "3rd-Year Undergraduate · Rank 9 NLOM",
+    organization: "Thakur College of Engineering & Technology (TCET), Mumbai",
+    summary: "Pursuing B.Tech in IT with a 9.06 CGPA. Core focus in Data Structures, Algorithms, DBMS, Operating Systems, Computer Networks, and AI/ML. Ranked 9th at the National Level Mathematics Olympiad II.",
+    stack: ["Algorithms", "Data Structures", "System Design", "DBMS", "Mathematics"],
+    type: "education",
+    link: "/about",
+    linkType: "internal",
+    linkText: "About Background",
+    icon: "graduation",
+    active: true,
+    highlightMetric: "9.06 CGPA · Rank 9 Olympiad"
+  }
+];

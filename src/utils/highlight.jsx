@@ -5,6 +5,10 @@
 export function highlight(text, kwClass) {
   const KEYWORDS = [
     // Tech & tools
+    'Claimora', 'Lakshya', 'RUXAILAB', 'PixxelHack',
+    'Spring Boot', 'Angular', 'Java 17', 'Supabase', 'Next\\.js',
+    'Google Gemini AI', 'Google Gemini', 'Tess4J', 'Apache PDFBox', 'PostgreSQL',
+    'SHA-256', 'Rank 11', 'evidence-centric', 'append-only',
     '1D-CNN', 'LangGraph', 'GPT-4o', 'A\\* pathfinding',
     'EEG', '99\\.85%', '2,132 samples', 'sub-100ms', 'Grad-CAM', 'SHAP',
     'Twilio', 'Razorpay', 'Socket\\.io', 'OpenAI API', 'Docker',
