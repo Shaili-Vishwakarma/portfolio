@@ -5,7 +5,7 @@ import {
   FaHammer, FaCertificate, FaBriefcase, FaGraduationCap, FaArrowRight,
   FaShieldAlt, FaAward, FaCodeBranch, FaBrain, FaCube, FaDatabase,
   FaTrophy, FaExternalLinkAlt, FaStream, FaLaptopCode, FaGithub,
-  FaChevronDown, FaRocket, FaMedal, FaBook
+  FaChevronDown
 } from 'react-icons/fa';
 import PageWrapper from '../components/PageWrapper';
 import { hackathons, certifications, experience, education, timeline } from '../data/data';
@@ -28,12 +28,12 @@ const FILTERS = [
   { key: 'client',     label: 'Client' },
 ];
 
-const TYPE_COLORS = {
-  project:    'var(--accent)',
-  hackathon:  'var(--brass)',
-  client:     'var(--blue-grey)',
-  opensource: '#22c55e',
-  education:  'var(--muted)',
+const TYPE_ACCENT = {
+  project:    'teal',
+  hackathon:  'brass',
+  client:     'slate',
+  opensource: 'green',
+  education:  'muted',
 };
 
 const renderTimelineIcon = (iconName) => {
@@ -51,7 +51,6 @@ const renderTimelineIcon = (iconName) => {
   }
 };
 
-/* Group timeline items by year for year markers */
 const getYearFromItem = (item) => {
   const match = item.period.match(/(\d{4})/);
   return match ? match[1] : '';
@@ -63,111 +62,98 @@ const panelAnim = {
   exit:     { opacity: 0, y: -8, transition: { duration: 0.18 } },
 };
 
-/* Expandable timeline card */
+/* ── Expandable timeline card ── */
 function TimelineCard({ item, index }) {
   const [expanded, setExpanded] = useState(false);
-  const borderColor = TYPE_COLORS[item.type] || 'var(--accent)';
+  const accentType = TYPE_ACCENT[item.type] || 'teal';
 
   return (
     <motion.div
       className={styles.timelineItem}
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0, transition: { duration: 0.4, delay: index * 0.05 } }}
+      initial={{ opacity: 0, x: -12 }}
+      animate={{ opacity: 1, x: 0, transition: { duration: 0.45, delay: index * 0.06, ease: [0.25, 0.46, 0.45, 0.94] } }}
     >
-      <div className={`${styles.timelineNode} ${item.active ? styles.activeNode : ''}`} aria-hidden="true">
-        {renderTimelineIcon(item.icon)}
+      {/* Timeline dot */}
+      <div className={styles.timelineDot} data-active={item.active || undefined}>
+        <span className={styles.dotIcon}>{renderTimelineIcon(item.icon)}</span>
       </div>
 
+      {/* Card */}
       <div
-        className={`${styles.timelineCard} ${expanded ? styles.cardExpanded : ''}`}
-        style={{ '--card-accent': borderColor }}
+        className={`${styles.tlCard} ${expanded ? styles.tlCardOpen : ''}`}
+        data-accent={accentType}
         onClick={() => setExpanded(!expanded)}
         role="button"
         tabIndex={0}
         onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && setExpanded(!expanded)}
       >
-        {/* Header row */}
-        <div className={styles.cardHeader}>
-          <div className={styles.badgeRow}>
-            <span className={styles.periodBadge}>{item.period}</span>
-            <span className={styles.categoryPill} style={{ '--pill-color': borderColor }}>
-              {item.category}
-            </span>
+        {/* Top line: period + badges */}
+        <div className={styles.tlTop}>
+          <div className={styles.tlBadges}>
+            <span className={styles.tlPeriod}>{item.period}</span>
+            <span className={styles.tlCategory} data-accent={accentType}>{item.category}</span>
             {item.active && (
-              <span className={styles.activePill}>
-                <span className={styles.pulseDot} /> Active
+              <span className={styles.tlActive}>
+                <span className={styles.pulseDot} />
+                Active
               </span>
             )}
           </div>
           <motion.span
-            className={styles.expandIcon}
+            className={styles.tlChevron}
             animate={{ rotate: expanded ? 180 : 0 }}
-            transition={{ duration: 0.25 }}
+            transition={{ duration: 0.2 }}
           >
             <FaChevronDown size={10} />
           </motion.span>
         </div>
 
         {/* Title */}
-        <h2 className={styles.cardTitle}>{item.title}</h2>
+        <h2 className={styles.tlTitle}>{item.title}</h2>
 
-        {/* Role + Org */}
-        <div className={styles.cardSubRow}>
-          <span className={styles.cardRole}>{item.role}</span>
-          <span className={styles.cardSep}>·</span>
-          <span className={styles.cardOrg}>{item.organization}</span>
-        </div>
+        {/* Role · Org */}
+        <p className={styles.tlMeta}>
+          <span className={styles.tlRole}>{item.role}</span>
+          <span className={styles.tlSep}>·</span>
+          <span>{item.organization}</span>
+        </p>
 
-        {/* Summary — collapsed = 2 lines, expanded = full */}
-        <p className={`${styles.cardSummary} ${!expanded ? styles.summaryClamped : ''}`}>
+        {/* Summary (clamped when collapsed) */}
+        <p className={`${styles.tlSummary} ${!expanded ? styles.tlClamped : ''}`}>
           {highlight(item.summary, kwStyles.kw)}
         </p>
 
-        {/* Expandable details */}
+        {/* Expanded details */}
         <AnimatePresence>
           {expanded && (
             <motion.div
-              className={styles.cardDetails}
+              className={styles.tlExpand}
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: 'auto', transition: { duration: 0.3, ease: [0.25, 0.46, 0.45, 0.94] } }}
               exit={{ opacity: 0, height: 0, transition: { duration: 0.2 } }}
             >
-              <div className={styles.tagRow}>
+              {/* Tech stack */}
+              <div className={styles.tlTags}>
                 {item.stack.map(tag => (
-                  <span key={tag} className={styles.tagPill}>{tag}</span>
+                  <span key={tag} className={styles.tlTag}>{tag}</span>
                 ))}
               </div>
 
-              <div className={styles.actionRow}>
+              {/* Action links */}
+              <div className={styles.tlActions}>
                 {item.link && (
                   item.linkType === 'internal' ? (
-                    <NavLink
-                      to={item.link}
-                      className={styles.cardAction}
-                      onClick={(e) => e.stopPropagation()}
-                    >
-                      {item.linkText} <FaArrowRight size={10} />
+                    <NavLink to={item.link} className={styles.tlLink} onClick={(e) => e.stopPropagation()}>
+                      {item.linkText} <FaArrowRight size={9} />
                     </NavLink>
                   ) : (
-                    <a
-                      href={item.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={styles.cardAction}
-                      onClick={(e) => e.stopPropagation()}
-                    >
-                      {item.linkText} <FaExternalLinkAlt size={10} />
+                    <a href={item.link} target="_blank" rel="noopener noreferrer" className={styles.tlLink} onClick={(e) => e.stopPropagation()}>
+                      {item.linkText} <FaExternalLinkAlt size={9} />
                     </a>
                   )
                 )}
                 {item.secondaryLink && (
-                  <a
-                    href={item.secondaryLink}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={styles.cardActionSecondary}
-                    onClick={(e) => e.stopPropagation()}
-                  >
+                  <a href={item.secondaryLink} target="_blank" rel="noopener noreferrer" className={styles.tlLinkAlt} onClick={(e) => e.stopPropagation()}>
                     <FaGithub size={12} /> {item.secondaryLinkText}
                   </a>
                 )}
@@ -194,14 +180,13 @@ export default function Achievements() {
   filteredTimeline.forEach((item, i) => {
     const year = getYearFromItem(item);
     if (year !== lastYear) {
-      timelineWithYears.push({ _type: 'year-marker', year, key: `year-${year}-${i}` });
+      timelineWithYears.push({ _type: 'year', year, key: `yr-${year}-${i}` });
       lastYear = year;
     }
     timelineWithYears.push({ _type: 'item', item, key: item.id });
   });
 
   const activeCount = timeline.filter(t => t.active).length;
-  const hackathonCount = timeline.filter(t => t.type === 'hackathon').length;
 
   return (
     <PageWrapper>
@@ -238,67 +223,58 @@ export default function Achievements() {
             animate={panelAnim.animate}
             exit={panelAnim.exit}
           >
-            <div className={styles.timelineContainer}>
-              {/* Stats Banner */}
-              <div className={styles.statsBanner}>
-                <div className={styles.statCard}>
-                  <div className={styles.statIcon}><FaRocket /></div>
-                  <div className={styles.statInfo}>
-                    <span className={styles.statValue}>{timeline.length}</span>
-                    <span className={styles.statLabel}>Milestones</span>
-                  </div>
-                </div>
-                <div className={styles.statCard}>
-                  <div className={`${styles.statIcon} ${styles.statIconActive}`}>
-                    <span className={styles.pulseDot} />
-                  </div>
-                  <div className={styles.statInfo}>
-                    <span className={styles.statValue}>{String(activeCount).padStart(2, '0')}</span>
-                    <span className={styles.statLabel}>Active</span>
-                  </div>
-                </div>
-                <div className={styles.statCard}>
-                  <div className={styles.statIcon}><FaMedal /></div>
-                  <div className={styles.statInfo}>
-                    <span className={styles.statValue}>5x</span>
-                    <span className={styles.statLabel}>Finalist</span>
-                  </div>
-                </div>
-                <div className={styles.statCard}>
-                  <div className={styles.statIcon}><FaBook /></div>
-                  <div className={styles.statInfo}>
-                    <span className={styles.statValue}>9.06</span>
-                    <span className={styles.statLabel}>CGPA</span>
-                  </div>
-                </div>
+            {/* ── Glance strip ── */}
+            <div className={styles.glanceStrip}>
+              <div className={styles.glanceItem}>
+                <span className={styles.glanceNum}>{timeline.length}</span>
+                <span className={styles.glanceLbl}>milestones</span>
               </div>
+              <span className={styles.glanceDivider} />
+              <div className={styles.glanceItem}>
+                <span className={styles.glanceNum}>
+                  <span className={styles.pulseDotSm} />
+                  {String(activeCount).padStart(2, '0')}
+                </span>
+                <span className={styles.glanceLbl}>active now</span>
+              </div>
+              <span className={styles.glanceDivider} />
+              <div className={styles.glanceItem}>
+                <span className={styles.glanceNum}>5×</span>
+                <span className={styles.glanceLbl}>finalist</span>
+              </div>
+              <span className={styles.glanceDivider} />
+              <div className={styles.glanceItem}>
+                <span className={styles.glanceNum}>9.06</span>
+                <span className={styles.glanceLbl}>CGPA</span>
+              </div>
+            </div>
 
-              {/* Filter bar */}
-              <div className={styles.filterBar} role="group" aria-label="Filter milestones">
-                {FILTERS.map(({ key, label }) => (
-                  <button
-                    key={key}
-                    type="button"
-                    className={`${styles.filterBtn} ${filter === key ? styles.filterActive : ''}`}
-                    onClick={() => setFilter(key)}
-                  >
-                    {label}
-                  </button>
-                ))}
-              </div>
+            {/* ── Filters ── */}
+            <div className={styles.filterBar} role="group" aria-label="Filter milestones">
+              {FILTERS.map(({ key, label }) => (
+                <button
+                  key={key}
+                  type="button"
+                  className={`${styles.filterBtn} ${filter === key ? styles.filterOn : ''}`}
+                  onClick={() => setFilter(key)}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
 
-              {/* Timeline track with year markers */}
-              <div className={styles.timelineTrack}>
-                {timelineWithYears.map((entry, i) =>
-                  entry._type === 'year-marker' ? (
-                    <div key={entry.key} className={styles.yearMarker}>
-                      <span className={styles.yearPill}>{entry.year}</span>
-                    </div>
-                  ) : (
-                    <TimelineCard key={entry.key} item={entry.item} index={i} />
-                  )
-                )}
-              </div>
+            {/* ── Timeline ── */}
+            <div className={styles.tlTrack}>
+              {timelineWithYears.map((entry, i) =>
+                entry._type === 'year' ? (
+                  <div key={entry.key} className={styles.yearRow}>
+                    <span className={styles.yearBadge}>{entry.year}</span>
+                    <span className={styles.yearLine} />
+                  </div>
+                ) : (
+                  <TimelineCard key={entry.key} item={entry.item} index={i} />
+                )
+              )}
             </div>
           </motion.div>
         )}
@@ -377,7 +353,7 @@ export default function Achievements() {
           </motion.div>
         )}
 
-        {/* ── Highlights (Hackathons & Certifications) Tab ── */}
+        {/* ── Highlights Tab ── */}
         {active === 'highlights' && (
           <motion.div
             key="highlights"
@@ -386,7 +362,6 @@ export default function Achievements() {
             animate={panelAnim.animate}
             exit={panelAnim.exit}
           >
-            {/* Hackathons */}
             <p className={styles.subSectionLabel}><FaHammer style={{ marginRight: 7 }} />Hackathons</p>
             <div className={styles.hackList} style={{ marginBottom: 32 }}>
               {hackathons.map((h, i) => (
@@ -407,7 +382,6 @@ export default function Achievements() {
               ))}
             </div>
 
-            {/* Certifications */}
             <p className={styles.subSectionLabel}><FaCertificate style={{ marginRight: 7 }} />Certifications</p>
             <div className={styles.certGrid}>
               {certifications.map((cert, i) => (
@@ -432,7 +406,6 @@ export default function Achievements() {
             </div>
           </motion.div>
         )}
-
       </AnimatePresence>
     </PageWrapper>
   );
