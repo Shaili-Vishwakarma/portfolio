@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import {
   FaHammer, FaCertificate, FaBriefcase, FaGraduationCap, FaArrowRight,
   FaShieldAlt, FaAward, FaCodeBranch, FaBrain, FaCube, FaDatabase,
-  FaTrophy, FaExternalLinkAlt, FaStream, FaLaptopCode
+  FaTrophy, FaExternalLinkAlt, FaStream, FaLaptopCode, FaGithub
 } from 'react-icons/fa';
 import PageWrapper from '../components/PageWrapper';
 import { hackathons, certifications, experience, education, timeline } from '../data/data';
@@ -150,17 +150,24 @@ export default function Achievements() {
                         ))}
                       </div>
 
-                      {item.link && (
-                        item.linkType === 'internal' ? (
-                          <NavLink to={item.link} className={styles.cardAction}>
-                            {item.linkText} <FaArrowRight size={10} />
-                          </NavLink>
-                        ) : (
-                          <a href={item.link} target="_blank" rel="noreferrer" className={styles.cardAction}>
-                            {item.linkText} <FaExternalLinkAlt size={10} />
+                      <div className={styles.actionRow}>
+                        {item.link && (
+                          item.linkType === 'internal' ? (
+                            <NavLink to={item.link} className={styles.cardAction}>
+                              {item.linkText} <FaArrowRight size={10} />
+                            </NavLink>
+                          ) : (
+                            <a href={item.link} target="_blank" rel="noreferrer" className={styles.cardAction}>
+                              {item.linkText} <FaExternalLinkAlt size={10} />
+                            </a>
+                          )
+                        )}
+                        {item.secondaryLink && (
+                          <a href={item.secondaryLink} target="_blank" rel="noreferrer" className={styles.cardActionSecondary}>
+                            <FaGithub size={12} /> {item.secondaryLinkText}
                           </a>
-                        )
-                      )}
+                        )}
+                      </div>
                     </div>
                   </motion.div>
                 ))}

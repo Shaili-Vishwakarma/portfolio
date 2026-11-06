@@ -531,6 +531,30 @@
   color: var(--brass);
 }
 
+.actionRow {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.cardActionSecondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  transition: gap 0.2s ease, color 0.2s ease;
+}
+
+.cardActionSecondary:hover {
+  gap: 8px;
+  color: var(--text);
+}
+
 /* ── Responsive ── */
 @media (max-width: 640px) {
   .timelineTrack::before {
