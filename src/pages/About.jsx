@@ -9,7 +9,6 @@ import PageWrapper from '../components/PageWrapper';
 import { personal, skills, projects, hackathons, certifications } from '../data/data';
 import { highlight } from '../utils/highlight';
 import styles from '../styles/About.module.css';
-import kwStyles from '../styles/Highlight.module.css';
 
 const totalTech     = Object.values(skills).flat().length;
 
@@ -109,7 +108,7 @@ export default function About() {
             <h2 className={styles.darkTitle}>Who I am</h2>
             <div className={styles.bioBlock}>
               {personal.bio.map((para, i) => (
-                <p key={i} className={styles.bio}>{highlight(para, kwStyles.kw)}</p>
+                <p key={i} className={styles.bio}>{highlight(para, styles.bioKw)}</p>
               ))}
             </div>
           </div>

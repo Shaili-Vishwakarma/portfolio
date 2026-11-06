@@ -275,6 +275,13 @@
   line-height: 1.8;
 }
 
+.bio strong,
+.bioKw {
+  color: var(--dark-text);
+  font-weight: 600;
+  font-style: normal;
+}
+
 .skillsGrid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);

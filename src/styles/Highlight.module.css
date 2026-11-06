@@ -8,3 +8,8 @@
 [data-theme="dark"] .kw {
   color: var(--text);
 }
+
+:global([class*="darkSection"]) .kw,
+:global([class*="dark"]) .kw {
+  color: var(--dark-text);
+}
