@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import {
   FaHammer, FaCertificate, FaBriefcase, FaGraduationCap, FaArrowRight,
   FaShieldAlt, FaAward, FaCodeBranch, FaBrain, FaCube, FaDatabase,
-  FaTrophy, FaExternalLinkAlt, FaStream, FaLaptopCode, FaGithub, FaBolt, FaGamepad
+  FaTrophy, FaExternalLinkAlt, FaStream, FaLaptopCode, FaGithub
 } from 'react-icons/fa';
 import PageWrapper from '../components/PageWrapper';
 import { hackathons, certifications, experience, education, timeline } from '../data/data';
@@ -92,44 +92,36 @@ export default function Achievements() {
             exit={panelAnim.exit}
           >
             <div className={styles.timelineContainer}>
-              {/* Player Progression HUD */}
-              <div className={styles.hudCard}>
-                <div className={styles.hudHeader}>
-                  <div className={styles.playerMeta}>
-                    <span className={styles.levelBadge}>LVL 04</span>
-                    <div>
-                      <div className={styles.playerName}>SYSTEM ARCHITECT // SHAILI</div>
-                      <div className={styles.playerRole}>Full-Stack &amp; Applied AI Engineer</div>
-                    </div>
+              {/* Aesthetic Telemetry Deck */}
+              <div className={styles.telemetryCard}>
+                <div className={styles.telemetryHeader}>
+                  <div className={styles.telemetryLiveStatus}>
+                    <span className={styles.pulseDot} />
+                    <span className={styles.telemetryLiveText}>DEV TIMELINE // LIVE STATUS</span>
                   </div>
-                  <div className={styles.xpStatus}>
-                    <div className={styles.xpNumber}>
-                      <FaBolt className={styles.xpHudIcon} /> 3,450 / 4,000 XP
-                    </div>
-                    <div className={styles.xpSub}>86% toward Level 05 (Lead Architect)</div>
-                  </div>
+                  <span className={styles.telemetryBuildTag}>M-TRACK // 2024–2026</span>
                 </div>
 
-                <div className={styles.progressBarWrap} role="progressbar" aria-valuenow={86} aria-valuemin={0} aria-valuemax={100}>
-                  <div className={styles.progressFill} style={{ width: '86%' }} />
-                </div>
-
-                <div className={styles.hudStatsGrid}>
-                  <div className={styles.hudStat}>
-                    <span className={styles.hudStatLabel}>ACTIVE QUESTS</span>
-                    <span className={styles.hudStatValue}>3 In Progress</span>
+                <div className={styles.telemetryGrid}>
+                  <div className={styles.telemetryTile}>
+                    <span className={styles.telemetryLabel}>ACTIVE INITIATIVES</span>
+                    <span className={styles.telemetryVal}>03 In Flight</span>
+                    <span className={styles.telemetrySub}>Claimora · SIH · Dataknot</span>
                   </div>
-                  <div className={styles.hudStat}>
-                    <span className={styles.hudStatLabel}>BOSS BATTLES</span>
-                    <span className={styles.hudStatValue}>Rank 11 / PixxelHack</span>
+                  <div className={styles.telemetryTile}>
+                    <span className={styles.telemetryLabel}>COMPETITIVE HONORS</span>
+                    <span className={styles.telemetryVal}>Top 11 Nationwide</span>
+                    <span className={styles.telemetrySub}>PixxelHack Webathon</span>
                   </div>
-                  <div className={styles.hudStat}>
-                    <span className={styles.hudStatLabel}>ARENA FINALIST</span>
-                    <span className={styles.hudStatValue}>5x National Track</span>
+                  <div className={styles.telemetryTile}>
+                    <span className={styles.telemetryLabel}>HACKATHON TRACK</span>
+                    <span className={styles.telemetryVal}>5x National Finalist</span>
+                    <span className={styles.telemetrySub}>SIH, MumbaiHacks, IITD</span>
                   </div>
-                  <div className={styles.hudStat}>
-                    <span className={styles.hudStatLabel}>ACADEMIC TIER</span>
-                    <span className={styles.hudStatValue}>CGPA 9.06 (TCET)</span>
+                  <div className={styles.telemetryTile}>
+                    <span className={styles.telemetryLabel}>ACADEMIC METRIC</span>
+                    <span className={styles.telemetryVal}>9.06 CGPA</span>
+                    <span className={styles.telemetrySub}>TCET Mumbai (IT)</span>
                   </div>
                 </div>
               </div>
@@ -162,27 +154,11 @@ export default function Achievements() {
                     </div>
 
                     <div className={styles.timelineCard}>
-                      {/* Quest Meta Bar */}
-                      <div className={styles.questHeaderBar}>
-                        <div className={styles.questMetaLeft}>
-                          {item.questNumber && (
-                            <span className={styles.questId}>{item.questNumber}</span>
-                          )}
-                          {item.questType && (
-                            <span className={`${styles.questTypeBadge} ${styles[`quest_${item.questType.toLowerCase().replace(/[^a-z0-9]/g, '_')}`] || ''}`}>
-                              {item.questType}
-                            </span>
-                          )}
-                        </div>
-                        {item.xp && (
-                          <span className={styles.xpBadge}>
-                            <FaBolt className={styles.xpIcon} /> {item.xp}
-                          </span>
-                        )}
-                      </div>
-
                       <div className={styles.timelineTop}>
                         <div className={styles.badgeRow}>
+                          {item.code && (
+                            <span className={styles.codeBadge}>{item.code}</span>
+                          )}
                           <span className={styles.periodBadge}>{item.period}</span>
                           <span className={styles.categoryPill}>{item.category}</span>
                           {item.active && (
@@ -211,11 +187,11 @@ export default function Achievements() {
                         ))}
                       </div>
 
-                      {item.loot && (
-                        <div className={styles.lootRow}>
-                          <span className={styles.lootIcon}>✦</span>
-                          <span className={styles.lootLabel}>Loot Unlocked:</span>
-                          <span className={styles.lootText}>{item.loot}</span>
+                      {item.keyDelivery && (
+                        <div className={styles.deliveryRow}>
+                          <span className={styles.deliveryIcon}>✦</span>
+                          <span className={styles.deliveryLabel}>Key Architecture / Delivery:</span>
+                          <span className={styles.deliveryText}>{item.keyDelivery}</span>
                         </div>
                       )}
 
