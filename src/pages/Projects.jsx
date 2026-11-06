@@ -65,12 +65,12 @@ function ProjectModal({ project, onClose }) {
             <span className={styles.statusBadge}>{project.status}</span>
             <div className={styles.modalLinks}>
               {project.github && (
-                <a href={project.github} target="_blank" rel="noreferrer" className={styles.modalLinkBtn}>
+                <a href={project.github} target="_blank" rel="noopener noreferrer" className={styles.modalLinkBtn}>
                   <FaGithub /> GitHub
                 </a>
               )}
               {project.live && (
-                <a href={project.live} target="_blank" rel="noreferrer" className={styles.modalLinkBtn}>
+                <a href={project.live} target="_blank" rel="noopener noreferrer" className={styles.modalLinkBtn}>
                   <FaExternalLinkAlt size={11} /> Live Demo
                 </a>
               )}

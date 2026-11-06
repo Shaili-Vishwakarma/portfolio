@@ -24,11 +24,14 @@ export default function Contact() {
   const handleSubmit = (e) => {
     e.preventDefault();
     const fd = new FormData(e.target);
-    const name    = fd.get('name');
-    const email   = fd.get('email');
-    const message = fd.get('message');
+    const rawName    = (fd.get('name') || '').toString().trim().slice(0, 100);
+    const rawEmail   = (fd.get('email') || '').toString().trim().slice(0, 150);
+    const rawMessage = (fd.get('message') || '').toString().trim().slice(0, 2000);
+    // Sanitize headers to prevent email header injection
+    const name    = rawName.replace(/[\r\n]/g, ' ');
+    const email   = rawEmail.replace(/[\r\n]/g, ' ');
     const subject = encodeURIComponent(`Portfolio Contact from ${name}`);
-    const body    = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`);
+    const body    = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${rawMessage}`);
     window.location.href = `mailto:${personal.email}?subject=${subject}&body=${body}`;
   };
 
@@ -58,7 +61,7 @@ export default function Contact() {
                 key={label}
                 href={href}
                 target={label !== 'Email' ? '_blank' : undefined}
-                rel="noreferrer"
+                rel={label !== 'Email' ? 'noopener noreferrer' : undefined}
                 className={styles.socialBtn}
                 aria-label={label}
               >
@@ -83,6 +86,7 @@ export default function Contact() {
                   id="c-name"
                   name="name"
                   type="text"
+                  maxLength={100}
                   className={styles.input}
                   placeholder="Your name"
                   required
@@ -94,6 +98,7 @@ export default function Contact() {
                   id="c-email"
                   name="email"
                   type="email"
+                  maxLength={150}
                   className={styles.input}
                   placeholder="your@email.com"
                   required
@@ -106,6 +111,7 @@ export default function Contact() {
               <textarea
                 id="c-message"
                 name="message"
+                maxLength={2000}
                 className={styles.textarea}
                 placeholder="What's on your mind?"
                 required

@@ -202,13 +202,13 @@ export default function Achievements() {
                               {item.linkText} <FaArrowRight size={10} />
                             </NavLink>
                           ) : (
-                            <a href={item.link} target="_blank" rel="noreferrer" className={styles.cardAction}>
+                            <a href={item.link} target="_blank" rel="noopener noreferrer" className={styles.cardAction}>
                               {item.linkText} <FaExternalLinkAlt size={10} />
                             </a>
                           )
                         )}
                         {item.secondaryLink && (
-                          <a href={item.secondaryLink} target="_blank" rel="noreferrer" className={styles.cardActionSecondary}>
+                          <a href={item.secondaryLink} target="_blank" rel="noopener noreferrer" className={styles.cardActionSecondary}>
                             <FaGithub size={12} /> {item.secondaryLinkText}
                           </a>
                         )}
@@ -340,7 +340,7 @@ export default function Achievements() {
                     <p className={styles.certName}>{cert.name}</p>
                     <p className={styles.certMeta}>{cert.issuer} · {cert.year}</p>
                     {cert.link !== '#' && (
-                      <a href={cert.link} target="_blank" rel="noreferrer" className={styles.certLink}>
+                      <a href={cert.link} target="_blank" rel="noopener noreferrer" className={styles.certLink}>
                         View Certificate <FaArrowRight size={10} />
                       </a>
                     )}

@@ -73,7 +73,7 @@ export default function Connect() {
               key={label}
               href={href}
               target={href.startsWith('mailto') ? undefined : '_blank'}
-              rel="noreferrer"
+              rel={href.startsWith('mailto') ? undefined : 'noopener noreferrer'}
               className={styles.card}
             >
               <div className={styles.iconWrap}>
