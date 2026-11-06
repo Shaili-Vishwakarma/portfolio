@@ -302,14 +302,11 @@ export const education = [
 export const timeline = [
   {
     id: "claimora",
+    code: "MS // 01",
     period: "Oct 2026 – Current",
     year: "2026–Present",
     category: "Flagship Platform",
     badge: "Active",
-    questNumber: "QUEST // 01",
-    questType: "ACTIVE QUEST",
-    xp: "+450 XP",
-    loot: "SHA-256 Forensics Engine · HTTP 405 Audit Trail",
     title: "Claimora — Forensic Warranty Fraud Analysis Platform",
     role: "Lead Architect & Full Stack Developer",
     organization: "Enterprise Digital Forensics",
@@ -321,18 +318,16 @@ export const timeline = [
     linkText: "View Project Specs",
     icon: "shield",
     active: true,
-    highlightMetric: "6 Heuristic Rules · SHA-256 Fingerprinting"
+    highlightMetric: "6 Heuristic Rules · SHA-256 Fingerprinting",
+    keyDelivery: "SHA-256 Forensics Engine · HTTP 405 Audit Trail"
   },
   {
     id: "sih-2026",
+    code: "MS // 02",
     period: "2026 · Current",
     year: "2026",
     category: "National Hackathon",
     badge: "Active · Internal Round Selected",
-    questNumber: "QUEST // 02",
-    questType: "ACTIVE QUEST",
-    xp: "+350 XP",
-    loot: "2 PS Submissions · Internal Round Clear",
     title: "Smart India Hackathon (SIH) 2026",
     role: "Core Developer & Problem Solver",
     organization: "Ministry of Education & AICTE",
@@ -344,18 +339,16 @@ export const timeline = [
     linkText: "View Hackathons",
     icon: "trophy",
     active: true,
-    highlightMetric: "Selected in Internal Rounds · 2 PS Submitted"
+    highlightMetric: "Selected in Internal Rounds · 2 PS Submitted",
+    keyDelivery: "2 PS Submissions · Internal Round Clear"
   },
   {
     id: "lakshya",
+    code: "MS // 03",
     period: "August 2026",
     year: "2026",
     category: "PixxelHack · Rank 11",
     badge: "Top 11 Finalist",
-    questNumber: "QUEST // 03",
-    questType: "BOSS BATTLE",
-    xp: "+450 XP",
-    loot: "Rank 11 Nationwide Trophy · Gemini Island Roadmap",
     title: "Lakshya (लक्ष्य) — AI Learning Roadmap Engine",
     role: "Full Stack & AI Engineer",
     organization: "PixxelHack Webathon (TCET-ACM-SIGITE)",
@@ -369,18 +362,16 @@ export const timeline = [
     secondaryLinkText: "GitHub Repo",
     icon: "award",
     active: false,
-    highlightMetric: "Rank 11 Nationwide · Merit Certificate"
+    highlightMetric: "Rank 11 Nationwide · Merit Certificate",
+    keyDelivery: "Rank 11 Nationwide Trophy · Gemini Island Roadmap"
   },
   {
     id: "classic-enterprises",
+    code: "MS // 04",
     period: "March 2026",
     year: "2026",
     category: "Production Client",
     badge: "Shipped & Live",
-    questNumber: "QUEST // 04",
-    questType: "SHIPPED",
-    xp: "+300 XP",
-    loot: "Production Deployment · Vercel Serverless Suite",
     title: "Classic Enterprises — Industrial Manufacturer Website",
     role: "Freelance Full Stack Developer",
     organization: "Classic Enterprises, Mumbai",
@@ -392,18 +383,16 @@ export const timeline = [
     linkText: "Visit Live Site",
     icon: "briefcase",
     active: false,
-    highlightMetric: "ISO 9001:2015 Manufacturer"
+    highlightMetric: "ISO 9001:2015 Manufacturer",
+    keyDelivery: "Production Deployment · Vercel Serverless Suite"
   },
   {
     id: "dataknot",
+    code: "MS // 05",
     period: "Jan 2026 – Current",
     year: "2026–Present",
     category: "Data Infrastructure",
     badge: "Research",
-    questNumber: "QUEST // 05",
-    questType: "ACTIVE QUEST",
-    xp: "+280 XP",
-    loot: "Data Contract Lineage Engine · Silent Failure Trap",
     title: "Dataknot — Active Metadata & Data Contract Graph",
     role: "Co-Researcher",
     organization: "Collaborative Research",
@@ -415,18 +404,16 @@ export const timeline = [
     linkText: "View Project Specs",
     icon: "database",
     active: true,
-    highlightMetric: "Silent Drift Detection Engine"
+    highlightMetric: "Silent Drift Detection Engine",
+    keyDelivery: "Data Contract Lineage Engine · Silent Failure Trap"
   },
   {
     id: "hackathons-cluster",
+    code: "MS // 06",
     period: "2025 – 2026",
     year: "2025–2026",
     category: "National Hackathons",
     badge: "5x Finalist",
-    questNumber: "QUEST // 06",
-    questType: "ARENA",
-    xp: "+400 XP",
-    loot: "5x National Finalist Medals across India",
     title: "National Hackathon Finalist Track",
     role: "Competitive Finalist & Builder",
     organization: "SIH (2025 & 2026) · MumbaiHacks · eRaksha · PixxelHack",
@@ -438,18 +425,16 @@ export const timeline = [
     linkText: "View All Honors",
     icon: "trophy",
     active: true,
-    highlightMetric: "SIH '26 (2 PS), PixxelHack Top 11"
+    highlightMetric: "SIH '26 (2 PS), PixxelHack Top 11",
+    keyDelivery: "5x National Finalist Medals across India"
   },
   {
     id: "neuroguard",
+    code: "MS // 07",
     period: "2025",
     year: "2025",
     category: "Deep Learning Research",
     badge: "99.85% Accuracy",
-    questNumber: "QUEST // 07",
-    questType: "RESEARCH LAB",
-    xp: "+350 XP",
-    loot: "99.85% Accurate 1D-CNN · Grad-CAM Heatmaps",
     title: "NeuroGuard AI — EEG Neurological Analysis",
     role: "Independent ML Researcher",
     organization: "Clinical AI Research",
@@ -461,18 +446,16 @@ export const timeline = [
     linkText: "GitHub Repository",
     icon: "brain",
     active: false,
-    highlightMetric: "99.85% Accuracy · Sub-100ms CPU Inference"
+    highlightMetric: "99.85% Accuracy · Sub-100ms CPU Inference",
+    keyDelivery: "99.85% Accurate 1D-CNN · Grad-CAM Heatmaps"
   },
   {
     id: "guardiantwin",
+    code: "MS // 08",
     period: "2025",
     year: "2025",
     category: "Multi-Agent AI",
     badge: "5 Autonomous Agents",
-    questNumber: "QUEST // 08",
-    questType: "AI SIMULATION",
-    xp: "+320 XP",
-    loot: "Five-Agent LangGraph System · 3D Digital Twin",
     title: "GuardianTwin — 3D Emergency Digital Twin",
     role: "Systems Developer",
     organization: "AI Simulation Lab",
@@ -484,18 +467,16 @@ export const timeline = [
     linkText: "GitHub Repository",
     icon: "cube",
     active: false,
-    highlightMetric: "LangGraph Multi-Agent · Three.js 3D Twin"
+    highlightMetric: "LangGraph Multi-Agent · Three.js 3D Twin",
+    keyDelivery: "Five-Agent LangGraph System · 3D Digital Twin"
   },
   {
     id: "ruxailab",
+    code: "MS // 09",
     period: "2025",
     year: "2025",
     category: "Open Source",
     badge: "Contributor",
-    questNumber: "QUEST // 09",
-    questType: "OPEN WORLD",
-    xp: "+280 XP",
-    loot: "Global Usability & Accessibility Modules",
     title: "RUXAILAB Open Source Contribution",
     role: "Open Source Contributor",
     organization: "RUXAILAB (Remote User Experience AI Lab)",
@@ -507,18 +488,16 @@ export const timeline = [
     linkText: "Organization Profile",
     icon: "code",
     active: false,
-    highlightMetric: "Global Usability Lab Contribution"
+    highlightMetric: "Global Usability Lab Contribution",
+    keyDelivery: "Global Usability & Accessibility Modules"
   },
   {
     id: "education",
+    code: "MS // 10",
     period: "2024 – 2028",
     year: "2024–2028",
     category: "Academic Foundation",
     badge: "CGPA 9.06",
-    questNumber: "QUEST // 10",
-    questType: "ACADEMY",
-    xp: "+500 XP",
-    loot: "Dean's List Excellence · Rank 9 NLOM Olympiad",
     title: "B.Tech in Information Technology",
     role: "3rd-Year Undergraduate · Rank 9 NLOM",
     organization: "Thakur College of Engineering & Technology (TCET), Mumbai",
@@ -530,6 +509,7 @@ export const timeline = [
     linkText: "About Background",
     icon: "graduation",
     active: true,
-    highlightMetric: "9.06 CGPA · Rank 9 Olympiad"
+    highlightMetric: "9.06 CGPA · Rank 9 Olympiad",
+    keyDelivery: "Dean's List Excellence · Rank 9 NLOM Olympiad"
   }
 ];
