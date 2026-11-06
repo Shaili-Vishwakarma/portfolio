@@ -4,14 +4,16 @@ const ThemeContext = createContext(null);
 
 export function ThemeProvider({ children }) {
   const [dark, setDark] = useState(() => {
-    const saved = localStorage.getItem('theme');
+    const saved = localStorage.getItem('portfolio_theme');
     if (saved) return saved === 'dark';
-    return window.matchMedia('(prefers-color-scheme: dark)').matches;
+    return true; // Default theme is dark
   });
 
   useEffect(() => {
-    document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
-    localStorage.setItem('theme', dark ? 'dark' : 'light');
+    const themeVal = dark ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', themeVal);
+    localStorage.setItem('portfolio_theme', themeVal);
+    localStorage.setItem('theme', themeVal);
   }, [dark]);
 
   return (
