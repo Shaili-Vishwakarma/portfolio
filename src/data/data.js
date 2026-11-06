@@ -1,4 +1,4 @@
-import profilePhoto from '../assets/profile.jpg';
+import profilePhoto from '../assets/new_profile.jpeg';
 
 export const personal = {
   name: "Shaili Vishwakarma",
