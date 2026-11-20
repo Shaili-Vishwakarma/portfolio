@@ -56,7 +56,7 @@ export default function Certifications() {
                   <a
                     href={cert.link}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     className={styles.certLink}
                   >
                     View Certificate <FaArrowRight size={10} />

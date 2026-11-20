@@ -136,7 +136,7 @@ export default function Projects() {
                   <a
                     href={project.github}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     className={styles.iconBtn}
                     aria-label={`${project.name} GitHub`}
                     onClick={(e) => e.stopPropagation()}
@@ -148,7 +148,7 @@ export default function Projects() {
                   <a
                     href={project.live}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     className={styles.iconBtn}
                     aria-label={`${project.name} live`}
                     onClick={(e) => e.stopPropagation()}

@@ -60,7 +60,9 @@ export default function About() {
             </motion.div>
 
             <motion.div variants={slideUp}>
-              <p className={styles.bio}>{personal.bio}</p>
+              <p className={styles.bio}>
+                {Array.isArray(personal.bio) ? personal.bio.join(' ') : personal.bio}
+              </p>
               <div className={styles.tags}>
                 {personal.tags.map(tag => (
                   <span key={tag} className={styles.tag}>{tag}</span>

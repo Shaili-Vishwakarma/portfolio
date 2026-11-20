@@ -30,7 +30,7 @@ export default function Certifications() {
               {cert.link === '#'
                 ? <span className={styles.certLinkDisabled}>Certificate unavailable</span>
                 : (
-                  <a href={cert.link} target="_blank" rel="noreferrer" className={styles.certLink}>
+                  <a href={cert.link} target="_blank" rel="noopener noreferrer" className={styles.certLink}>
                     View Certificate <FaArrowRight size={10} />
                   </a>
                 )

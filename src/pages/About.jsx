@@ -46,7 +46,7 @@ export default function About() {
               <span className={styles.last}>{lastName}</span>
             </h1>
             <p className={styles.heroRole}>
-              Full-stack engineer working across AI systems, data infrastructure, and production software.
+              Full Stack Developer · MERN, Next.js, Spring Boot, AI/ML
             </p>
             <p className={styles.heroMeta}>{personal.role} · {certifications.length} certifications</p>
 

@@ -11,14 +11,14 @@ export const personal = {
   resume: '/Shaili_Vishwakarma_Resume.pdf',
   photo: profilePhoto,
   bio: [
-    "I'm Shaili Vishwakarma, a 3rd-year IT Engineering student at TCET Mumbai — and honestly, I just really love building things that matter.",
-    "I've architected Claimora, an enterprise forensic warranty fraud platform with SHA-256 fingerprinting and Spring Boot, built Lakshya (PixxelHack Top 11) using Gemini AI, shipped a production website for an industrial client, trained a clinical AI for EEG classification at 99.85% accuracy, and contributed to open-source at RUXAILAB.",
-    "I'm always looking to connect with people who are building something meaningful. Whether it's a collaboration, an internship, or just a good conversation about a hard problem — I'd love to be part of it."
+    "3rd-year IT Engineering student (CGPA 9.06) seeking a remote full stack developer internship. Experienced in MERN, Next.js, Spring Boot, and AI/ML."
   ],
   tags: ["Open to Opportunities", "Hackathon Builder", "AI/ML Explorer", "Full Stack Developer"]
 };
 
 export const skills = {
+  "Full Stack": ["MERN Stack (MongoDB, Express.js, React, Node.js)", "Next.js", "Spring Boot", "Angular"],
+  "Core CS": ["Data Structures", "Algorithms", "DBMS", "Operating Systems", "Computer Networks"],
   Languages: ["Python", "JavaScript", "TypeScript", "Java", "C++", "SQL"],
   Frontend: ["React", "Angular", "Next.js", "Three.js", "Framer Motion", "Tailwind CSS", "HTML5", "CSS3"],
   Backend: ["Spring Boot", "Node.js", "Express.js", "FastAPI", "Flask", "LangChain", "LangGraph"],
@@ -31,7 +31,7 @@ export const projects = [
   {
     name: "Claimora",
     headline: "Forensic warranty claims investigation and fraud-risk analysis platform.",
-    sub: "Enterprise-grade forensic investigation platform engineered to automate warranty fraud detection, accelerate claim triage, and enforce an immutable, append-only chain of custody. Pairs SHA-256 document fingerprinting, Tess4J & Apache PDFBox OCR extraction, and a pluggable 6-rule heuristic risk engine with an interactive Visual Evidence Graph.",
+    sub: "Company-sponsored training project (curriculum designed and evaluated by a finance company). Served as Lead Architect. Built an enterprise-grade forensic investigation platform engineered to automate warranty fraud detection, accelerate claim triage, and enforce an immutable, append-only chain of custody. Pairs SHA-256 document fingerprinting, Tess4J & Apache PDFBox OCR extraction, and a pluggable 6-rule heuristic risk engine with an interactive Visual Evidence Graph.",
     stack: ["Java 17", "Spring Boot", "Angular", "TypeScript", "PostgreSQL", "Apache PDFBox", "Tess4J", "Docker", "REST API"],
     github: "https://github.com/Shaili-Vishwakarma/Claimora",
     live: null,
@@ -44,24 +44,6 @@ export const projects = [
       "Pluggable Fraud Detection Rules Engine: Evaluates 6 forensic heuristics (Duplicate Invoice, Serial Reuse within 90 days, Date Conflict, Invoice Mismatch, Duplicate Photo, Repair Parts Mismatch) with composite risk scoring (0–100).",
       "Append-Only Investigation Trail: Strict state machine transitions (OPEN → UNDER_INVESTIGATION → RESOLVED/DISMISSED) requiring mandatory justifications; rejects any modification attempt with HTTP 405 Method Not Allowed.",
       "Interactive Visual Evidence Graph: Relational node diagram mapping flagged fraud findings directly to conflicting documents and cross-claim duplicate evidence."
-    ]
-  },
-  {
-    name: "Lakshya (लक्ष्य)",
-    headline: "AI-powered gamified learning roadmap & execution engine — PixxelHack Top 11.",
-    sub: "Turn ambitious goals into clear, gamified daily execution with real-time AI guidance. Built for students and exam aspirants with dynamic AI Island Roadmaps, a grounded Gemini AI study companion (Saathi), smart timetable scheduling, and Pomodoro focus tracking.",
-    stack: ["Next.js 16", "TypeScript", "Google Gemini AI", "Supabase", "Tailwind CSS", "Framer Motion", "Recharts", "TipTap"],
-    github: "https://github.com/Vidhi-web/Lakshya-pixelhack",
-    live: "https://lakshya-pixelhack-nu.vercel.app/",
-    type: "AI & Productivity Platform · PixxelHack Finalist",
-    status: "Completed & Deployed · Rank 11 National Finalist (August 2026)",
-    subheadline: "Built for PixxelHack Webathon (TCET-ACM-SIGITE) and ranked 11th nationwide, Lakshya replaces static to-do lists with an adaptive AI Island Roadmap. Powered by Google Gemini AI and Supabase, it gamifies ambitious academic and career goals into sequential quest milestones, daily adaptive planning, focus tracking, and personalized AI coaching.",
-    features: [
-      "AI Island Roadmap: Dynamically generates 5–6 sequential phase islands tailored to goal categories (Placements, GATE, UPSC, DSA) with Duolingo-style XP progression, boss levels, and quest rewards.",
-      "Saathi AI Study Companion: Real-time contextual assistant powered by Google Gemini with semantic goal mismatch validation and personalized guidance grounded in user streaks and pending tasks.",
-      "Daily Planner & Adaptive Schedule: Smart task distribution (max 3/day) across customized sleep/wake hours with on-demand task pull-in and 1-click calendar sync.",
-      "Pomodoro Focus Engine & Session Logger: Integrated timer with custom presets, ambient completion alerts, and automated deep-work hour logging to Supabase.",
-      "Productivity Analytics: Dream Meter readiness index with interactive Recharts trends, completion area graphs, and TipTap rich-text notes with tagging."
     ]
   },
   {
@@ -83,21 +65,21 @@ export const projects = [
     ]
   },
   {
-    name: "Classic Enterprises",
-    headline: "Production-deployed website for an ISO-certified industrial manufacturer.",
-    sub: "Freelance client project for a Mumbai-based cable tray and panel manufacturer. Features a serverless enquiry backend, IP-based rate limiting, HTML mailer, and animated product showcases.",
-    stack: ["React", "Vite", "Framer Motion", "Node.js", "Vercel Serverless", "Nodemailer"],
-    github: "https://github.com/Shaili-Vishwakarma/Classic-Enterprises-",
-    live: "https://classic-enterprises.vercel.app",
-    type: "Web App · Freelance",
-    status: "Completed & Deployed",
-    subheadline: "A professional showcase website for Classic Enterprises, an ISO 9001:2015 certified manufacturer of cable trays, poles, and panels. It connects infrastructure and real-estate builders with custom-engineered industrial solutions, offering client project tracking and a secure, rate-limited enquiry portal.",
+    name: "Lakshya (लक्ष्य)",
+    headline: "AI-powered gamified learning roadmap & execution engine — PixxelHack Top 11.",
+    sub: "Turn ambitious goals into clear, gamified daily execution with real-time AI guidance. Built for students and exam aspirants with dynamic AI Island Roadmaps, a grounded Gemini AI study companion (Saathi), smart timetable scheduling, and Pomodoro focus tracking.",
+    stack: ["Next.js 16", "TypeScript", "Google Gemini AI", "Supabase", "Tailwind CSS", "Framer Motion", "Recharts", "TipTap"],
+    github: "https://github.com/Vidhi-web/Lakshya-pixelhack",
+    live: "https://lakshya-pixelhack-nu.vercel.app/",
+    type: "AI & Productivity Platform · PixxelHack Finalist",
+    status: "Completed & Deployed · Rank 11 National Finalist (August 2026)",
+    subheadline: "Built for PixxelHack Webathon (TCET-ACM-SIGITE) and ranked 11th nationwide, Lakshya replaces static to-do lists with an adaptive AI Island Roadmap. Powered by Google Gemini AI and Supabase, it gamifies ambitious academic and career goals into sequential quest milestones, daily adaptive planning, focus tracking, and personalized AI coaching.",
     features: [
-      "Detailed interactive sections for 5 product ranges: Cable Trays, Lighting Poles, Mast Poles, Electrical Panels, and Earthing Solutions — with specs, raw materials, and custom dimension tables.",
-      "Secure Vercel Serverless enquiry API with strict input sanitization, CORS restrictions, 10KB size validation, and in-memory IP-based rate limiting to prevent spam.",
-      "Gmail SMTP integration via Nodemailer dispatching structured HTML quote summaries directly to the client admin.",
-      "Persistent floating action bar for instant WhatsApp chat, direct email, brochure PDF download, and a time-delayed session-controlled quote popup.",
-      "Smooth scroll-reveal animations powered by a custom React hook using the native IntersectionObserver API."
+      "AI Island Roadmap: Dynamically generates 5–6 sequential phase islands tailored to goal categories (Placements, GATE, UPSC, DSA) with Duolingo-style XP progression, boss levels, and quest rewards.",
+      "Saathi AI Study Companion: Real-time contextual assistant powered by Google Gemini with semantic goal mismatch validation and personalized guidance grounded in user streaks and pending tasks.",
+      "Daily Planner & Adaptive Schedule: Smart task distribution (max 3/day) across customized sleep/wake hours with on-demand task pull-in and 1-click calendar sync.",
+      "Pomodoro Focus Engine & Session Logger: Integrated timer with custom presets, ambient completion alerts, and automated deep-work hour logging to Supabase.",
+      "Productivity Analytics: Dream Meter readiness index with interactive Recharts trends, completion area graphs, and TipTap rich-text notes with tagging."
     ]
   },
   {
@@ -108,7 +90,7 @@ export const projects = [
     github: "https://github.com/Shaili-Vishwakarma/GuardianTwin",
     live: null,
     type: "Web App · Multi-Agent Simulation",
-    status: "Completed (Local)",
+    status: "Completed · Jan 2026 – Mar 2026",
     subheadline: "GuardianTwin turns buildings into self-managing responders. Built for emergency services and facility operators, it coordinates five specialized autonomous AI agents sharing a live digital twin to predict fire spread, track occupants, and optimize evacuation routes in real time — eliminating reactive guesswork during crises.",
     features: [
       "Multi-agent LangGraph orchestration wiring five specialized agents (FireSense, TrackSense, RoutePilot, SystemCtrl, CommRelay) that assess threat levels and dispatch tasks collaboratively.",
@@ -126,7 +108,7 @@ export const projects = [
     github: "https://github.com/yadav-arjun/neuroguard-ai",
     live: null,
     type: "Web App · ML Model · API",
-    status: "Completed",
+    status: "Completed · Oct 2025 – Dec 2025",
     subheadline: "An EEG analysis platform utilizing deep learning to detect neurological disorders from 10-channel brain signals. Achieves 99.85% accuracy on 2,132 samples with sub-100ms CPU inference, integrating Grad-CAM and SHAP explainability to support clinical decision-making.",
     features: [
       "Custom 1D-CNN model for binary and multi-disorder classification from multi-channel EEG inputs — 99.85% accuracy on 2,132 samples.",
@@ -134,24 +116,6 @@ export const projects = [
       "Dual explainability: 1D Grad-CAM heatmap overlays and Deep SHAP feature attribution to visually highlight the most significant EEG signal windows.",
       "Automated clinical alerts via Twilio SMS/MMS notifications and detailed PDF report emails over Gmail SMTP upon anomaly detection.",
       "Interactive Plotly.js dashboard streaming live 10-channel EEG waveforms with customizable view modes: Default, Avg, Top-3, and Active."
-    ]
-  },
-  {
-    name: "Raaही",
-    headline: "Full-stack travel discovery, booking, and social companion for India.",
-    sub: "A PWA travel platform for Indian travelers centralizing stays, food, local experiences, and real-time chat with hosts, Razorpay payments, interactive OSM maps, and a social stories feed.",
-    stack: ["Node.js", "Express.js", "MongoDB", "EJS", "Socket.io", "Razorpay", "Leaflet.js", "Cloudinary", "Docker"],
-    github: "https://github.com/Shaili-Vishwakarma/raahi-",
-    live: null,
-    type: "Web App · Progressive Web App",
-    status: "Completed · Configured for AWS Deployment",
-    subheadline: "Raaही centralizes stays, food spots, local experiences, and travel needs into one platform for Indian travelers — resolving fragmented travel planning with real-time chat, free OSM geo-routing, Razorpay payments, and a social stories feed.",
-    features: [
-      "Multi-category listings (Stay, Food, Tourist, Shopping, Emergency, Travel Needs) across Indian cities, filterable by text, category, and geolocation.",
-      "Interactive maps via Leaflet.js + OpenStreetMap with free Nominatim geocoding and Overpass API for local business querying — no paid APIs needed.",
-      "Booking calendar with real-time total calculations and secure Razorpay payment integration using HMAC-SHA256 signature verification.",
-      "Social travel stories feed with photo posts, AJAX likes/comments, and real-time Socket.io chat rooms between travelers and hosts.",
-      "PWA with service worker, responsive mobile layout, localStorage-persisted dark mode, and Docker + AWS Elastic Beanstalk deployment config."
     ]
   }
 ];
@@ -197,7 +161,7 @@ export const certifications = [
     link: "#"
   },
   {
-    name: "Sigma 8.0 Full Stack Course",
+    name: "Certified in Full Stack Development (Sigma 8.0)",
     issuer: "Apna College",
     year: "2025",
     link: "#"
@@ -236,59 +200,22 @@ export const certifications = [
 
 export const experience = [
   {
-    role: "Lead Architect & Developer",
-    client: "Claimora",
-    domain: "Enterprise Security & Digital Forensics",
-    duration: "Oct 2026 – Present",
-    points: [
-      "Architected an evidence-centric warranty fraud investigation platform pairing Java 17, Spring Boot, and Angular",
-      "Designed a pluggable 6-rule heuristic fraud detection engine with composite risk scoring and idempotent findings",
-      "Engineered SHA-256 cryptographic document fingerprinting and automated OCR extraction using Tess4J and Apache PDFBox",
-      "Enforced an immutable, append-only investigation audit trail with HTTP 405 protection against tampering"
-    ]
-  },
-  {
-    role: "Open Source Contributor",
-    client: "RUXAILAB (Uramaki Lab)",
-    domain: "Human-Centered AI & Remote UX Testing",
-    duration: "2025",
-    points: [
-      "Contributed to RUXAILAB — an open-source platform democratizing remote user experience (UX) research and AI-assisted usability testing",
-      "Collaborated on toolchains supporting automated heuristic evaluations, participant feedback modules, and WCAG-compliant accessibility testing",
-      "Participated in open-source discussions, issue triage, and code contributions adhering to international open-source community standards"
-    ]
-  },
-  {
     role: "Freelance Web Developer",
     client: "Classic Enterprises, Mumbai",
     domain: "Industrial Manufacturing",
     duration: "March 2026",
     points: [
-      "Designed and deployed a full production website for an ISO 9001:2015 certified manufacturer",
-      "Built a serverless enquiry backend on Vercel with input sanitization and IP-based rate limiting",
-      "Integrated Nodemailer SMTP for structured HTML quote emails to client admin",
-      "Implemented animated product showcases for 5 product ranges using Framer Motion"
-    ]
-  },
-  {
-    role: "Independent Researcher",
-    client: "Self-Initiated",
-    domain: "AI/ML & Data Infrastructure",
-    duration: "2025 – Present",
-    points: [
-      "Researching and building NeuroGuard AI — a 1D-CNN based EEG analysis system achieving 99.85% accuracy on neurological disorder detection with sub-100ms CPU inference",
-      "Integrating Grad-CAM and SHAP explainability layers to make deep learning predictions interpretable for clinical use",
-      "Co-researching Dataknot — a metadata graph platform concept for detecting silent data drift and auto-generating data contracts across enterprise AI pipelines (Jan 2026 – Present)",
-      "Validating core architecture, enforcement mechanisms, and real-world problem fit through research and peer literature review"
+      "Deployed a production website for an ISO 9001:2015 certified manufacturer with automated lead capture via a RESTful enquiry API",
+      "Built a Vercel Serverless API with input sanitization, CORS restrictions, IP-based rate limiting and Nodemailer SMTP quote emails"
     ]
   }
 ];
 
 export const education = [
   {
-    degree: "B.Tech in Information Technology",
+    degree: "B.E. in Information Technology",
     institution: "Thakur College of Engineering & Technology (TCET), Mumbai",
-    duration: "2024 – 2028",
+    duration: "Aug 2024 – May 2028",
     standing: "3rd Year",
     grade: "CGPA: 9.06",
     highlights: [
@@ -309,8 +236,8 @@ export const timeline = [
     badge: "Active",
     title: "Claimora — Forensic Warranty Fraud Analysis Platform",
     role: "Lead Architect & Full Stack Developer",
-    organization: "Enterprise Digital Forensics",
-    summary: "Architected an evidence-centric digital forensics platform designed to detect cross-claim warranty fraud and enforce an immutable chain of custody. Features cryptographic SHA-256 document deduplication, automated OCR extraction via Apache PDFBox & Tess4J, a 6-rule heuristic risk engine, and an interactive Visual Evidence Graph with append-only HTTP 405 audit safeguards.",
+    organization: "Company-Sponsored Training Project",
+    summary: "Architected a forensic warranty fraud investigation platform with a pluggable 6-rule fraud detection engine, composite risk scoring (0–100), and an immutable append-only audit trail. Engineered SHA-256 document fingerprinting and automated OCR extraction using Tess4J and Apache PDFBox.",
     stack: ["Java 17", "Spring Boot", "Angular", "TypeScript", "PostgreSQL", "Tess4J", "Apache PDFBox", "Docker"],
     type: "project",
     link: "/projects",
@@ -408,8 +335,29 @@ export const timeline = [
     keyDelivery: "Data Contract Lineage Engine · Silent Failure Trap"
   },
   {
-    id: "hackathons-cluster",
+    id: "guardiantwin",
     code: "MS // 06",
+    period: "Jan 2026 – Mar 2026",
+    year: "2026",
+    category: "Multi-Agent AI",
+    badge: "5 Autonomous Agents",
+    title: "GuardianTwin — 3D Emergency Digital Twin",
+    role: "Systems Developer",
+    organization: "AI Simulation Lab",
+    summary: "Orchestrated 5 autonomous AI agents over a real-time 3D building digital twin. Utilized LangGraph and A* pathfinding across a 1,600-node graph to predict cellular-automata fire spread and steer occupants away from dynamic hazard zones.",
+    stack: ["Python", "FastAPI", "LangGraph", "LangChain", "Three.js", "MongoDB", "Docker"],
+    type: "project",
+    link: "https://github.com/Shaili-Vishwakarma/GuardianTwin",
+    linkType: "external",
+    linkText: "GitHub Repository",
+    icon: "cube",
+    active: false,
+    highlightMetric: "LangGraph Multi-Agent · Three.js 3D Twin",
+    keyDelivery: "Five-Agent LangGraph System · 3D Digital Twin"
+  },
+  {
+    id: "hackathons-cluster",
+    code: "MS // 07",
     period: "2025 – 2026",
     year: "2025–2026",
     category: "National Hackathons",
@@ -430,8 +378,8 @@ export const timeline = [
   },
   {
     id: "neuroguard",
-    code: "MS // 07",
-    period: "2025",
+    code: "MS // 08",
+    period: "Oct 2025 – Dec 2025",
     year: "2025",
     category: "Deep Learning Research",
     badge: "99.85% Accuracy",
@@ -450,58 +398,16 @@ export const timeline = [
     keyDelivery: "99.85% Accurate 1D-CNN · Grad-CAM Heatmaps"
   },
   {
-    id: "guardiantwin",
-    code: "MS // 08",
-    period: "2025",
-    year: "2025",
-    category: "Multi-Agent AI",
-    badge: "5 Autonomous Agents",
-    title: "GuardianTwin — 3D Emergency Digital Twin",
-    role: "Systems Developer",
-    organization: "AI Simulation Lab",
-    summary: "Orchestrated 5 autonomous AI agents over a real-time 3D building digital twin. Utilized LangGraph and A* pathfinding across a 1,600-node graph to predict cellular-automata fire spread and steer occupants away from dynamic hazard zones.",
-    stack: ["Python", "FastAPI", "LangGraph", "LangChain", "Three.js", "MongoDB", "Docker"],
-    type: "project",
-    link: "https://github.com/Shaili-Vishwakarma/GuardianTwin",
-    linkType: "external",
-    linkText: "GitHub Repository",
-    icon: "cube",
-    active: false,
-    highlightMetric: "LangGraph Multi-Agent · Three.js 3D Twin",
-    keyDelivery: "Five-Agent LangGraph System · 3D Digital Twin"
-  },
-  {
-    id: "ruxailab",
-    code: "MS // 09",
-    period: "2025",
-    year: "2025",
-    category: "Open Source",
-    badge: "Contributor",
-    title: "RUXAILAB Open Source Contribution",
-    role: "Open Source Contributor",
-    organization: "RUXAILAB (Remote User Experience AI Lab)",
-    summary: "Contributed to RUXAILAB's open-source human-centered AI evaluation suite. Supported development on remote usability testing toolchains, automated heuristic evaluation modules, and WCAG-compliant accessibility inspection systems for global UX research.",
-    stack: ["Vue.js", "Open Source", "Human-Centered AI", "Accessibility", "UX Research"],
-    type: "opensource",
-    link: "https://github.com/ruxailab",
-    linkType: "external",
-    linkText: "Organization Profile",
-    icon: "code",
-    active: false,
-    highlightMetric: "Global Usability Lab Contribution",
-    keyDelivery: "Global Usability & Accessibility Modules"
-  },
-  {
     id: "education",
-    code: "MS // 10",
-    period: "2024 – 2028",
+    code: "MS // 09",
+    period: "Aug 2024 – May 2028",
     year: "2024–2028",
     category: "Academic Foundation",
     badge: "CGPA 9.06",
-    title: "B.Tech in Information Technology",
+    title: "B.E. in Information Technology",
     role: "3rd-Year Undergraduate · Rank 9 NLOM",
     organization: "Thakur College of Engineering & Technology (TCET), Mumbai",
-    summary: "Pursuing B.Tech in IT with a 9.06 CGPA. Core focus in Data Structures, Algorithms, DBMS, Operating Systems, Computer Networks, and AI/ML. Ranked 9th at the National Level Mathematics Olympiad II.",
+    summary: "Pursuing B.E. in IT with a 9.06 CGPA. Core focus in Data Structures, Algorithms, DBMS, Operating Systems, Computer Networks, and AI/ML. Ranked 9th at the National Level Mathematics Olympiad II.",
     stack: ["Algorithms", "Data Structures", "System Design", "DBMS", "Mathematics"],
     type: "education",
     link: "/about",

@@ -24,7 +24,6 @@ const FILTERS = [
   { key: 'all',        label: 'All' },
   { key: 'project',    label: 'Projects' },
   { key: 'hackathon',  label: 'Hackathons' },
-  { key: 'opensource', label: 'Open Source' },
   { key: 'client',     label: 'Client' },
 ];
 
@@ -32,7 +31,6 @@ const TYPE_ACCENT = {
   project:    'teal',
   hackathon:  'brass',
   client:     'slate',
-  opensource: 'green',
   education:  'muted',
 };
 

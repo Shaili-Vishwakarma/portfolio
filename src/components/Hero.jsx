@@ -69,7 +69,7 @@ export default function Hero() {
             <a
               href={personal.resume}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className={styles.btnSecondary}
             >
               Download Resume

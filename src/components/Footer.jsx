@@ -24,7 +24,7 @@ export default function Footer() {
               key={label}
               href={href}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className={styles.iconBtn}
               aria-label={label}
               title={label}
