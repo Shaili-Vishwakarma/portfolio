@@ -83,6 +83,24 @@ export const projects = [
     ]
   },
   {
+    name: "Classic Enterprises",
+    headline: "Production-deployed website for an ISO-certified industrial manufacturer.",
+    sub: "Freelance client project for a Mumbai-based cable tray and panel manufacturer. Features a serverless enquiry backend, IP-based rate limiting, HTML mailer, and animated product showcases.",
+    stack: ["React", "Vite", "Framer Motion", "Node.js", "Vercel Serverless", "Nodemailer"],
+    github: "https://github.com/Shaili-Vishwakarma/Classic-Enterprises-",
+    live: "https://classic-enterprises.vercel.app",
+    type: "Web App · Freelance Production",
+    status: "Completed & Deployed · March 2026",
+    subheadline: "A professional showcase website for Classic Enterprises, an ISO 9001:2015 certified manufacturer of cable trays, poles, and panels. It connects infrastructure and real-estate builders with custom-engineered industrial solutions, offering client project tracking and a secure, rate-limited enquiry portal.",
+    features: [
+      "Detailed interactive sections for 5 product ranges: Cable Trays, Lighting Poles, Mast Poles, Electrical Panels, and Earthing Solutions — with specs, raw materials, and custom dimension tables.",
+      "Secure Vercel Serverless enquiry API with strict input sanitization, CORS restrictions, 10KB size validation, and in-memory IP-based rate limiting to prevent spam.",
+      "Gmail SMTP integration via Nodemailer dispatching structured HTML quote summaries directly to the client admin.",
+      "Persistent floating action bar for instant WhatsApp chat, direct email, brochure PDF download, and a time-delayed session-controlled quote popup.",
+      "Smooth scroll-reveal animations powered by a custom React hook using the native IntersectionObserver API."
+    ]
+  },
+  {
     name: "GuardianTwin",
     headline: "AI-powered digital twin and multi-agent emergency response system.",
     sub: "Coordinates five autonomous AI agents over a live 3D building digital twin to predict fire spread, track occupants, and optimize evacuation routes in real time using LangGraph, GPT-4o, and A* pathfinding.",
