@@ -135,6 +135,24 @@ export const projects = [
       "Automated clinical alerts via Twilio SMS/MMS notifications and detailed PDF report emails over Gmail SMTP upon anomaly detection.",
       "Interactive Plotly.js dashboard streaming live 10-channel EEG waveforms with customizable view modes: Default, Avg, Top-3, and Active."
     ]
+  },
+  {
+    name: "Raaही",
+    headline: "Full-stack travel discovery, booking, and social companion for India.",
+    sub: "A PWA travel platform for Indian travelers centralizing stays, food, local experiences, and real-time chat with hosts, Razorpay payments, interactive OSM maps, and a social stories feed.",
+    stack: ["Node.js", "Express.js", "MongoDB", "EJS", "Socket.io", "Razorpay", "Leaflet.js", "Cloudinary", "Docker"],
+    github: "https://github.com/Shaili-Vishwakarma/raahi-",
+    live: null,
+    type: "Web App · Progressive Web App",
+    status: "Completed · Aug 2025 – Oct 2025",
+    subheadline: "Raaही centralizes stays, food spots, local experiences, and travel needs into one platform for Indian travelers — resolving fragmented travel planning with real-time chat, free OSM geo-routing, Razorpay payments, and a social stories feed.",
+    features: [
+      "Multi-category listings (Stay, Food, Tourist, Shopping, Emergency, Travel Needs) across Indian cities, filterable by text, category, and geolocation.",
+      "Interactive maps via Leaflet.js + OpenStreetMap with free Nominatim geocoding and Overpass API for local business querying — no paid APIs needed.",
+      "Booking calendar with real-time total calculations and secure Razorpay payment integration using HMAC-SHA256 signature verification.",
+      "Social travel stories feed with photo posts, AJAX likes/comments, and real-time Socket.io chat rooms between travelers and hosts.",
+      "PWA with service worker, responsive mobile layout, localStorage-persisted dark mode, and Docker + AWS Elastic Beanstalk deployment config."
+    ]
   }
 ];
 

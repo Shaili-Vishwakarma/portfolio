@@ -5,7 +5,7 @@
 export function highlight(text, kwClass) {
   const KEYWORDS = [
     // Tech & tools
-    'Claimora', 'Lakshya', 'PixxelHack', 'SIH 2026', 'Smart India Hackathon',
+    'Claimora', 'Lakshya', 'Raaही', 'PixxelHack', 'SIH 2026', 'Smart India Hackathon',
     '2 problem statements', 'internal rounds',
     'Spring Boot', 'Angular', 'Java 17', 'Supabase', 'Next\\.js',
     'Google Gemini AI', 'Google Gemini', 'Tess4J', 'Apache PDFBox', 'PostgreSQL',
