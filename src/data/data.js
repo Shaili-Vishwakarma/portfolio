@@ -194,31 +194,37 @@ export const certifications = [
     name: "PixxelHack Webathon — Rank 11 Finalist & Merit Certificate",
     issuer: "TCET-ACM-SIGITE",
     year: "August 2026",
-    link: "#"
+    link: "/Certificates/pixelhack-cert.pdf"
   },
   {
     name: "Certified in Full Stack Development (Sigma 8.0)",
     issuer: "Apna College",
     year: "2025",
-    link: "#"
+    link: "/Certificates/Apna_college_sigma_cert.pdf"
   },
   {
     name: "Industrial Program on AI: Text Classification with TensorFlow",
     issuer: "Personifwy",
     year: "2025",
-    link: "#"
+    link: "/Certificates/personify_project_completion_cert.pdf"
+  },
+  {
+    name: "Industrial Program on AI: Participation Certificate",
+    issuer: "Personifwy",
+    year: "2025",
+    link: "/Certificates/personify_participation_cert.pdf"
   },
   {
     name: "MumbaiHacks 2025 Participation Certificate",
     issuer: "MumbaiHacks",
     year: "2025",
-    link: "#"
+    link: "/Certificates/MumbaiHacks_cert.pdf"
   },
   {
     name: "National Level Mathematics Olympiad II — Rank 9 at TCET",
     issuer: "NLOM",
     year: "2025",
-    link: "#"
+    link: "/Certificates/NLOM%202_cert.pdf"
   },
   {
     name: "Entrepreneurship Development & Startup Finance",
@@ -230,7 +236,7 @@ export const certifications = [
     name: "Model United Nations — Delegate of Denmark, UNHRC",
     issuer: "TCET-MUN",
     year: "2024",
-    link: "#"
+    link: "/Certificates/MUN_participation_cert.pdf"
   }
 ];
 
