@@ -227,12 +227,6 @@ export const certifications = [
     link: "/Certificates/NLOM%202_cert.pdf"
   },
   {
-    name: "Entrepreneurship Development & Startup Finance",
-    issuer: "AXIOS EDIC TCET",
-    year: "2025",
-    link: "#"
-  },
-  {
     name: "Model United Nations — Delegate of Denmark, UNHRC",
     issuer: "TCET-MUN",
     year: "2024",
@@ -262,7 +256,7 @@ export const education = [
     grade: "CGPA: 9.06",
     highlights: [
       "Coursework in Data Structures, Algorithms, DBMS, OS, Computer Networks, AI/ML",
-      "Active member of technical clubs and college hackathon teams",
+      "Active member of technical clubs, EDIC (Entrepreneurship Cell), and hackathon teams",
       "Rank 9 at National Level Mathematics Olympiad II within TCET"
     ]
   }
